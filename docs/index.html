@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2b3036">
 <title>biochar-audit-ready</title>
 <style>
   :root{
@@ -43,6 +44,8 @@
   .sev.Critical{color:var(--crit)} .sev.Major{color:var(--major)} .sev.Minor{color:var(--minor)}
   .chart svg{width:100%;height:auto;display:block}
   #mapchart svg{max-width:720px}
+  .chart > div[id]{width:100%}
+  .top span{overflow-wrap:anywhere}
   .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px;align-items:center}
   select,input,button{font:inherit;font-size:13px;padding:5px 8px;border:1px solid #c3c8ce;border-radius:3px;background:#fff}
   input{min-width:200px;flex:1}
@@ -53,7 +56,45 @@
   .files a{display:inline-block;margin:0 14px 6px 0}
   ul{margin:4px 0;padding-left:18px} li{margin:3px 0}
   code{font-family:Consolas,Menlo,monospace;font-size:12px;background:#f1f3f5;padding:1px 4px;border-radius:3px}
-  @media (max-width:900px){ .layout{grid-template-columns:1fr} aside{display:none} .cols{grid-template-columns:1fr} .stats{grid-template-columns:repeat(2,1fr)} .stats > div{border-bottom:1px solid var(--line)} }
+  .tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  #flags td[data-l]::before{content:none}
+  .m-only{display:none}
+  @media (max-width:980px){
+    .layout{grid-template-columns:1fr}
+    aside{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line);padding:0;white-space:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch}
+    aside a{display:inline-block;padding:10px 11px;border-radius:0}
+    aside .meta{display:none}
+    .cols{grid-template-columns:1fr}
+  }
+  @media (max-width:760px){
+    body{font-size:15px}
+    .top{padding:8px 12px;font-size:12px}
+    main{padding:12px 10px}
+    h1{font-size:18px}
+    .intro{font-size:14.5px}
+    .panel > .ph{flex-wrap:wrap;padding:8px 10px}
+    .panel > .pb{padding:10px}
+    .stats{grid-template-columns:1fr 1fr}
+    .stats > div{border-bottom:1px solid var(--line)}
+    .stats > div:nth-child(2n){border-right:0}
+    .stats > div:last-child{grid-column:1 / -1;border-bottom:0}
+    .stats .v{font-size:19px}
+    .filters select{flex:1 1 calc(50% - 8px);min-width:0}
+    .filters input{flex:1 1 100%;min-width:0}
+    .filters button{flex:1 1 100%;padding:9px}
+    select,input,button{font-size:16px}
+    .scroll{max-height:none;border:0}
+    #flags, #flags tbody, #flags tr, #flags td{display:block;width:100%}
+    #flags tr:first-child{display:none}
+    #flags tr{border:1px solid var(--line);border-radius:4px;margin-bottom:8px;padding:6px 8px;background:#fff}
+    #flags tr:nth-child(even) td{background:transparent}
+    #flags td{border:0;padding:2px 0;white-space:normal}
+    #flags td[data-l]::before{content:attr(data-l) ": ";color:var(--muted);font-family:"Segoe UI",Roboto,Arial,sans-serif;font-size:12px}
+    #flags td.c-detail{padding-top:4px}
+    #flags td.c-fix{color:#4b5563}
+    #flags .m-only{display:inline} #flags .hide-m{display:none}
+    .files a{display:block;padding:6px 0}
+  }
 </style>
 </head>
 <body>
@@ -74,7 +115,7 @@
   <div class="panel" id="checks"><div class="ph">Checks vs planted errors <small>10 SQL checks, thresholds in a settings table</small></div><div class="pb">
     <p class="mynote" id="checknote"></p>
     <div class="cols">
-      <div><table id="score"></table></div>
+      <div class="tw"><table id="score"></table></div>
       <div class="chart"><div class="small muted" style="margin-bottom:4px">Issues found per check</div><div id="bycheck"></div></div>
     </div></div></div>
 
@@ -87,7 +128,7 @@
     <div id="mapchart"></div><p class="small muted" id="offmap" style="margin:8px 0 0"></p></div></div>
 
   <div class="panel" id="fixlist"><div class="ph">Fix list <small id="fCount"></small></div><div class="pb">
-    <p class="mynote">Filter by officer and download, so each supervisor only gets their own people's list (easy to send on WhatsApp).</p>
+    <p class="mynote">Filter by officer and download, so each supervisor only gets their own people's list (easy to send on WhatsApp). The download always has the full filtered list.</p>
     <div class="filters">
       <select id="fSev"><option value="">Severity: all</option><option>Critical</option><option>Major</option><option>Minor</option></select>
       <select id="fCheck"><option value="">Check: all</option></select>
@@ -95,7 +136,7 @@
       <input id="fText" placeholder="search ID or text">
       <button id="dl">Download CSV</button>
     </div>
-    <div class="scroll"><table id="flags"></table></div></div></div>
+    <div class="scroll"><table id="flags"></table></div><button id="more" style="width:100%;margin-top:8px;display:none"></button></div></div>
 
   <div class="panel" id="ai"><div class="ph">Field notes: Claude vs keyword rules <small>150 notes, Telugu / Hindi / English / mixed</small></div><div class="pb" id="aibox"></div></div>
 
@@ -145,55 +186,60 @@ $('#score').innerHTML = `<tr><th>Check</th><th>Sev.</th><th class="n">Planted</t
   `<tr><td><b>Total</b></td><td></td><td class="n"><b>${S.planted}</b></td><td class="n"><b>${S.caught}</b></td><td class="n"><b>${S.false_alarms}</b></td></tr>`;
 
 const txt = (x,y,s,a='start',extra='') => `<text x="${x}" y="${y}" font-size="11" fill="#6b7280" text-anchor="${a}" font-family="Segoe UI,Roboto,Arial" ${extra}>${esc(s)}</text>`;
-const svg = (w,h,inner) => `<svg viewBox="0 0 ${w} ${h}" role="img">${inner}</svg>`;
+const svg = (w,h,inner) => `<svg viewBox="0 0 ${w} ${h}" style="max-width:${w}px" role="img">${inner}</svg>`;
 
-// issues per check (horizontal bars)
-(() => {
-  const rows = [...S.by_check].sort((a,b)=>b.flagged-a.flagged), W=460, rh=21, L=170, H=rows.length*rh+6;
+const widthOf = (sel, max) => Math.max(280, Math.min(max, Math.floor($(sel).clientWidth || max)));
+
+// issues per check (horizontal bars). On narrow screens the label goes above the bar.
+function drawChecks(){
+  const rows = [...S.by_check].sort((a,b)=>b.flagged-a.flagged), W = widthOf('#bycheck', 520);
+  const narrow = W < 440, L = narrow ? 0 : 170, rh = narrow ? 34 : 21, H = rows.length*rh+6;
   const mx = Math.max(...rows.map(r=>r.flagged));
   let g='';
-  rows.forEach((r,i)=>{ const y=i*rh+3, w=(W-L-34)*r.flagged/mx;
-    g+=txt(L-8,y+13,r.label,'end','fill="#22262b"');
-    g+=`<rect x="${L}" y="${y+3}" width="${w}" height="13" fill="${SEVC[r.severity]}"/>`+txt(L+w+5,y+14,r.flagged); });
+  rows.forEach((r,i)=>{ const y=i*rh+3, w=(W-L-34)*r.flagged/mx, by = narrow ? y+16 : y+3;
+    g += narrow ? txt(0,y+12,r.label,'start','fill="#22262b"') : txt(L-8,y+13,r.label,'end','fill="#22262b"');
+    g+=`<rect x="${L}" y="${by}" width="${w}" height="13" fill="${SEVC[r.severity]}"/>`+txt(L+w+5,by+11,r.flagged); });
   $('#bycheck').innerHTML = svg(W,H,g);
-})();
+}
 
 // officers
-(() => {
-  const O = R.officers, W=500, H=220, L=40, B=24, top=10, m=R.officer_median_rate;
-  const mx = Math.max(...O.map(o=>o.rate))*1.12, bw=(W-L-6)/O.length;
+function drawOfficers(){
+  const O = R.officers, W = widthOf('#offchart', 760), H=220, L=38, B=24, top=12, m=R.officer_median_rate;
+  const mx = Math.max(...O.map(o=>o.rate))*1.12, bw=(W-L-4)/O.length, small = W < 420;
   const y = v => top + (H-top-B)*(1-v/mx);
   let g='';
   for (let i=0;i<=4;i++){ const v=mx*i/4; g+=`<line x1="${L}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="#eceef1"/>`+txt(L-5,y(v)+4,pct(v),'end'); }
-  O.forEach((o,i)=>{ const x=L+i*bw+bw*.22, w=bw*.56;
+  O.forEach((o,i)=>{ const x=L+i*bw+bw*.2, w=bw*.6;
     g+=`<rect x="${x}" y="${y(o.rate)}" width="${w}" height="${H-B-y(o.rate)}" fill="${o.outlier?'#c2410c':'#9aa3ad'}"><title>${o.officer_id}: ${o.flagged}/${o.deliveries}</title></rect>`;
-    g+=txt(x+w/2,y(o.rate)-4,pct(o.rate),'middle'); g+=txt(x+w/2,H-B+15,o.officer_id,'middle'); });
+    g+=txt(x+w/2,y(o.rate)-4,pct(o.rate),'middle', small?'font-size="10"':'');
+    g+=txt(x+w/2,H-B+15, small ? o.officer_id.slice(3) : o.officer_id,'middle'); });
   g+=`<line x1="${L}" x2="${W}" y1="${y(m)}" y2="${y(m)}" stroke="#22262b" stroke-dasharray="3 3"/>`;
   $('#offchart').innerHTML = svg(W,H,g);
   const out = O.filter(o=>o.outlier).map(o=>`${o.officer_id} (${o.flagged} of ${o.deliveries})`);
-  $('#offnote').textContent = `Dashed line is the team median (${pct(m)}). ` + (out.length ? `${out.join(', ')} is way above everyone else. I'd treat that as a training issue and do a spot-check with the supervisor, not just fix the rows one by one.` : '');
-})();
+  $('#offnote').textContent = `Dashed line is the team median (${pct(m)}).${small?' Bars are officers FO-01 to FO-08.':''} ` + (out.length ? `${out.join(', ')} is way above everyone else. I'd treat that as a training issue and do a spot-check with the supervisor, not just fix the rows one by one.` : '');
+}
 
 // weeks
-(() => {
-  const Wk = R.weeks, W=500, H=220, L=34, B=24, top=10;
-  const mx = Math.max(...Wk.map(w=>w.deliveries))*1.1, bw=(W-L-4)/Wk.length;
+function drawWeeks(){
+  const Wk = R.weeks, W = widthOf('#weekchart', 760), H=220, L=32, B=24, top=10;
+  const mx = Math.max(...Wk.map(w=>w.deliveries))*1.1, bw=(W-L-4)/Wk.length, every = W < 420 ? 3 : 2;
   const y = v => top + (H-top-B)*(1-v/mx);
   let g='';
   for (let i=0;i<=4;i++){ const v=mx*i/4; g+=`<line x1="${L}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="#eceef1"/>`+txt(L-5,y(v)+4,Math.round(v),'end'); }
   Wk.forEach((w,i)=>{ const x=L+i*bw+bw*.15, b=bw*.7;
     g+=`<rect x="${x}" y="${y(w.deliveries)}" width="${b}" height="${H-B-y(w.deliveries)}" fill="#cfd4da"><title>${w.week}: ${w.deliveries} deliveries, ${w.flagged} flagged</title></rect>`;
     g+=`<rect x="${x}" y="${y(w.flagged)}" width="${b}" height="${H-B-y(w.flagged)}" fill="#e07b39"/>`;
-    if (i%2===0) g+=txt(x+b/2,H-B+15,w.week.slice(5),'middle'); });
+    if (i%every===0) g+=txt(x+b/2,H-B+15,w.week.slice(5),'middle'); });
   $('#weekchart').innerHTML = svg(W,H,g);
-})();
+}
 
 // map
-(() => {
+function drawMap(){
   const st = R.settings, pad=0.03;
   const box = {a:st.lat_min-pad, b:st.lat_max+pad, c:st.lon_min-pad, d:st.lon_max+pad};
-  const W=720, H=Math.round(W*(box.b-box.a)/((box.d-box.c)*Math.cos(18*Math.PI/180)));
+  const W = widthOf('#mapchart', 720), H=Math.round(W*(box.b-box.a)/((box.d-box.c)*Math.cos(18*Math.PI/180)));
   const X = lon => (lon-box.c)/(box.d-box.c)*W, Y = lat => H-(lat-box.a)/(box.b-box.a)*H;
+  const small = W < 500;
   let g = `<rect width="${W}" height="${H}" fill="#f8f9fa" stroke="#e3e6e9"/>`;
   g += `<rect x="${X(st.lon_min)}" y="${Y(st.lat_max)}" width="${X(st.lon_max)-X(st.lon_min)}" height="${Y(st.lat_min)-Y(st.lat_max)}" fill="none" stroke="#6b7280" stroke-dasharray="5 4"/>`;
   const flagged = new Set(D.flags.filter(f=>f.record_type==='delivery').map(f=>f.record_id));
@@ -201,28 +247,39 @@ const svg = (w,h,inner) => `<svg viewBox="0 0 ${w} ${h}" role="img">${inner}</sv
   D.points.slice().sort((a,b)=>flagged.has(a[0])-flagged.has(b[0])).forEach(([id,lat,lon]) => {
     if (lat<box.a||lat>box.b||lon<box.c||lon>box.d){ off.push(`${id} (${lat}, ${lon})`); return; }
     const f = flagged.has(id);
-    g += `<circle cx="${X(lon).toFixed(1)}" cy="${Y(lat).toFixed(1)}" r="${f?4.2:2.6}" fill="${f?'#c2410c':'#5b8a6a'}" fill-opacity="${f?.9:.5}"><title>${id}</title></circle>`; });
-  D.mandals.forEach(m => g += txt(X(m[2])+5, Y(m[1])-5, m[0], 'start', 'font-size="10" fill="#9aa1a9"'));
+    g += `<circle cx="${X(lon).toFixed(1)}" cy="${Y(lat).toFixed(1)}" r="${f?(small?3.4:4.2):(small?2:2.6)}" fill="${f?'#c2410c':'#5b8a6a'}" fill-opacity="${f?.9:.5}"><title>${id}</title></circle>`; });
+  if (!small) D.mandals.forEach(m => g += txt(X(m[2])+5, Y(m[1])-5, m[0], 'start', 'font-size="10" fill="#9aa1a9"'));
   g += `<rect x="${X(D.facility[1])-5}" y="${Y(D.facility[0])-5}" width="10" height="10" fill="#22262b"/>` + txt(X(D.facility[1])+9, Y(D.facility[0])+4, 'facility', 'start', 'fill="#22262b"');
   $('#mapchart').innerHTML = svg(W,H,g);
   $('#offmap').textContent = `Green = ok, orange-red = has an issue. ` + (off.length ? `${off.length} points are way outside the map, e.g. (0, 0) or lat/lon swapped: ${off.join(', ')}` : '');
-})();
+}
+
+const drawAll = () => { drawChecks(); drawOfficers(); drawWeeks(); drawMap(); };
+drawAll();
+let lastW = window.innerWidth, rt;
+window.addEventListener('resize', () => { if (window.innerWidth === lastW) return; lastW = window.innerWidth; clearTimeout(rt); rt = setTimeout(drawAll, 150); });
 
 // fix list
 (() => {
   const F = D.flags, uniq = k => [...new Set(F.map(f=>f[k]).filter(Boolean))].sort();
   uniq('check_label').forEach(c => $('#fCheck').insertAdjacentHTML('beforeend', `<option>${esc(c)}</option>`));
   uniq('officer_id').forEach(c => $('#fOff').insertAdjacentHTML('beforeend', `<option>${esc(c)}</option>`));
-  let cur = F;
-  const render = () => {
+  let cur = F, shown = 20;
+  const owner = f => f.officer_id || (f.record_type === 'batch' ? 'facility' : 'data team');
+  const render = (reset = true) => {
+    if (reset) shown = 20;
     const s=$('#fSev').value, c=$('#fCheck').value, o=$('#fOff').value, q=$('#fText').value.toLowerCase();
     cur = F.filter(f => (!s||f.severity===s) && (!c||f.check_label===c) && (!o||f.officer_id===o) && (!q||(f.record_id+' '+f.detail).toLowerCase().includes(q)));
     $('#fCount').textContent = `${cur.length} of ${F.length}`;
+    const left = cur.length - shown;
+    $('#more').style.display = left > 0 ? 'block' : 'none';
+    $('#more').textContent = `Show ${Math.min(20, left)} more (${left} left)`;
     $('#flags').innerHTML = `<tr><th>Sev.</th><th>Record</th><th>Date</th><th>Officer</th><th>Check</th><th>Detail</th><th>Fix</th></tr>` +
-      cur.map(f => `<tr><td class="sev ${f.severity}">${f.severity}</td><td class="mono">${esc(f.record_id)}</td><td class="mono">${esc(f.date)}</td><td class="mono">${esc(f.officer_id)||'-'}</td><td>${esc(f.check_label)}</td><td>${esc(f.detail)}</td><td class="small">${esc(f.suggested_fix)}</td></tr>`).join('');
+      cur.slice(0, shown).map(f => `<tr><td class="sev ${f.severity}">${f.severity}<span class="m-only"> · ${esc(f.check_label)}</span></td><td class="mono" data-l="Record">${esc(f.record_id)}<span class="m-only">${f.date?' · '+esc(f.date):''}</span></td><td class="mono hide-m">${esc(f.date)}</td><td class="mono" data-l="Officer">${esc(owner(f))}</td><td class="hide-m">${esc(f.check_label)}</td><td class="c-detail">${esc(f.detail)}</td><td class="small c-fix" data-l="Fix">${esc(f.suggested_fix)}</td></tr>`).join('');
   };
-  ['#fSev','#fCheck','#fOff'].forEach(s => $(s).addEventListener('change', render));
-  $('#fText').addEventListener('input', render);
+  ['#fSev','#fCheck','#fOff'].forEach(s => $(s).addEventListener('change', () => render()));
+  $('#fText').addEventListener('input', () => render());
+  $('#more').addEventListener('click', () => { shown += 20; render(false); });
   $('#dl').addEventListener('click', () => {
     const cols = Object.keys(F[0]), q = v => '"' + String(v ?? '').replace(/"/g,'""') + '"';
     const csv = '﻿' + [cols.join(','), ...cur.map(f => cols.map(k=>q(f[k])).join(','))].join('\n');
@@ -239,7 +296,7 @@ const svg = (w,h,inner) => `<svg viewBox="0 0 ${w} ${h}" role="img">${inner}</sv
   const A = D.ai, b = A.baseline, c = A.claude;
   const LANG = {en:'English', te:'Telugu', hi:'Hindi', mix:'Telugu in English letters'};
   let h = `<p class="mynote">Officers write notes after each delivery, often not in English. I tried two ways of sorting them into issue types (absent farmer, short bags, wet biochar, consent, delay, no issue) and checked both against labels I set myself. Claude never sees those labels.</p>
-    <div class="cols"><div><table><tr><th>Language</th><th class="n">Notes</th><th class="n">Keyword rules</th><th class="n">Claude</th></tr>` +
+    <div class="cols"><div class="tw"><table><tr><th>Language</th><th class="n">Notes</th><th class="n">Keyword rules</th><th class="n">Claude</th></tr>` +
     Object.keys(b.by_language).map(l => `<tr><td>${LANG[l]||l}</td><td class="n">${b.by_language[l].n}</td><td class="n">${pct(b.by_language[l].accuracy)}</td><td class="n">${c?pct(c.by_language[l].accuracy):'-'}</td></tr>`).join('') +
     `<tr><td>Tricky ones (two things in one note)</td><td class="n">${b.hard_cases.n}</td><td class="n">${pct(b.hard_cases.accuracy)}</td><td class="n">${c?pct(c.hard_cases.accuracy):'-'}</td></tr>` +
     `<tr><td><b>All</b></td><td class="n"><b>${b.total}</b></td><td class="n"><b>${pct(b.accuracy)}</b></td><td class="n"><b>${c?pct(c.accuracy):'-'}</b></td></tr></table>
