@@ -2,7 +2,8 @@
 
 A small tool that checks biochar delivery records (kiln batch → farmer → field) for errors, makes a fix list for the field team, and builds the files an auditor asks for.
 
-**Live dashboard:** https://sujeeth2005.github.io/biochar-audit-ready/
+**Live dashboard:** https://sujeeth2005.github.io/biochar-audit-ready/  
+**Full write-up:** [docs/PROJECT.md](docs/PROJECT.md)
 
 ![dashboard](docs/screenshot.png)
 
