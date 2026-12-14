@@ -34,7 +34,7 @@ def main():
     data = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 
     tpl = open(os.path.join(ROOT, "dashboard", "template.html"), encoding="utf-8").read()
-    author = f" · built by {html.escape(args.author)}" if args.author.strip() else ""
+    author = f" · {html.escape(args.author)}" if args.author.strip() else ""
     page = tpl.replace("__DATA__", data).replace("__AUTHOR__", author)
 
     os.makedirs(os.path.join(ROOT, "docs"), exist_ok=True)
