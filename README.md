@@ -6,11 +6,13 @@ A small tool that checks biochar delivery records (kiln batch → farmer → fie
 
 ![dashboard](docs/screenshot.png)
 
-> The data is simulated. It's based on public info about the corn-cob biochar facility in Medak, Telangana (Puro.earth registry and verification reports). It is not affiliated with Varaha and has no real farmer or company data. All names are made up.
+> The data is simulated. I based the numbers on the corn-cob biochar facility in Medak, Telangana, because it has public Puro.earth registry and verification reports. It is not affiliated with Varaha and has no real farmer or company data. All names are made up.
 
 ## Why I made this
 
 A biochar credit depends on the records behind it: how much went into each kiln batch, how much came out, who got it, where, and whether they signed. These get typed on phones in villages, so small mistakes creep in, like a swapped GPS value, 2.5 acres typed as 0.25, or the same farmer registered twice. Usually you find out during verification, which is the worst time. I wanted to see how far simple checks could get.
+
+This gets harder as projects spread out. A single plant has one set of scales and a few operators. A distributed project has hundreds of small kilns at mobile sites and lots of field staff, so more records come in from more people. That's the case I'm most interested in, and why the checks look across records (batch vs delivery vs farmer) instead of one form at a time.
 
 ## What's in it
 
@@ -63,4 +65,6 @@ To add Claude's note labels: run `python ai/tag_notes.py api` (needs `ANTHROPIC_
 
 - The limits (yield 18–36%, 450–750 °C, 400 kg/acre, 60 km/h) are my guesses. They should come from the methodology and the facility's history.
 - The project area is a rectangle. It should use the real boundary and plot outlines.
+- I modelled one facility. For distributed kilns I'd add the kiln site and operator as another level: yield per site, photo/GPS gaps per site, and two batches logged too close together at the same kiln.
+- Varaha's app already blocks some bad entries at the time of capture. This would sit on top as a second check across records, and as a way to test the app's own rules.
 - Next: run it on one real week of data and go through every miss, put the checks inside the field app, add a satellite check that plots are farmed, and feed the claimable total into the monitoring report.
