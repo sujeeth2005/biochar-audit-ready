@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audit-Ready · Biochar data health check</title>
+<style>
+  :root{
+    --bg:#f6f4ef; --card:#ffffff; --ink:#1d221f; --muted:#6a6f6b; --line:#e3dfd6;
+    --char:#1f2a24; --green:#2f7d4f; --green-soft:#e3f0e7;
+    --crit:#b4362b; --major:#c9821f; --minor:#7f8a86; --blue:#3a6ea5;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  header{background:var(--char);color:#f3f1ea;padding:28px 0 22px}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+  h1{margin:0;font-size:28px;letter-spacing:-.01em}
+  h1 span{color:#9fd3ae;font-weight:600}
+  .sub{color:#c8cdc6;margin-top:6px;max-width:820px}
+  .tag{display:inline-block;margin-top:12px;font-size:12.5px;background:#33413a;color:#e2e8e0;padding:5px 10px;border-radius:999px}
+  nav{position:sticky;top:0;z-index:5;background:#fffdf8;border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;gap:18px;overflow-x:auto;padding-top:10px;padding-bottom:10px;font-size:14px}
+  nav a{color:var(--ink);text-decoration:none;white-space:nowrap;opacity:.75}
+  nav a:hover{opacity:1}
+  section{margin:26px 0}
+  h2{font-size:19px;margin:0 0 4px}
+  .lead{color:var(--muted);margin:0 0 14px;max-width:860px}
+  .grid{display:grid;gap:14px}
+  .kpis{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+  .two{grid-template-columns:repeat(auto-fit,minmax(380px,1fr))}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+  .kpi .v{font-size:27px;font-weight:700;letter-spacing:-.02em}
+  .kpi .l{color:var(--muted);font-size:13px}
+  .kpi .s{font-size:12.5px;margin-top:2px;color:var(--muted)}
+  .good{color:var(--green)} .bad{color:var(--crit)}
+  .hero{display:flex;flex-wrap:wrap;gap:22px;align-items:center;background:var(--green-soft);border-color:#c5dfcc}
+  .hero .big{font-size:40px;font-weight:800;color:var(--green);line-height:1}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-weight:600;color:var(--muted);font-size:12.5px;text-transform:uppercase;letter-spacing:.03em}
+  td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+  .pill{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:600;color:#fff}
+  .Critical{background:var(--crit)} .Major{background:var(--major)} .Minor{background:var(--minor)}
+  .chart svg{width:100%;height:auto;display:block}
+  #mapchart svg{max-width:760px;margin:0 auto}
+  .note{align-self:start}
+  .legend{display:flex;gap:14px;font-size:12.5px;color:var(--muted);margin-top:6px;flex-wrap:wrap}
+  .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+  .filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:10px}
+  select,input{font:inherit;font-size:14px;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:#fff}
+  input{flex:1;min-width:180px}
+  button,.btn{font:inherit;font-size:14px;padding:8px 14px;border-radius:8px;border:1px solid var(--char);background:var(--char);color:#fff;cursor:pointer;text-decoration:none;display:inline-block}
+  .btn.ghost{background:#fff;color:var(--char)}
+  .scroll{max-height:470px;overflow:auto;border:1px solid var(--line);border-radius:10px}
+  .scroll table th{position:sticky;top:0;background:#faf8f3}
+  .muted{color:var(--muted)} .small{font-size:12.5px}
+  .bars .row{display:grid;grid-template-columns:170px 1fr 42px;gap:10px;align-items:center;margin:6px 0;font-size:13.5px}
+  .bars .track{background:#f0ede6;border-radius:4px;height:16px;position:relative}
+  .bars .fill{height:16px;border-radius:4px}
+  .note{border-left:3px solid var(--major);background:#fff8ec;padding:10px 14px;border-radius:6px;font-size:14px}
+  ul.clean{margin:6px 0 0;padding-left:18px} ul.clean li{margin:4px 0}
+  footer{color:var(--muted);font-size:13px;padding:24px 0 40px;border-top:1px solid var(--line);margin-top:30px}
+  @media (max-width:600px){ .two{grid-template-columns:1fr} .bars .row{grid-template-columns:120px 1fr 36px} h1{font-size:23px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>Audit-Ready <span>· biochar data health check</span></h1>
+  <div class="sub">Every bag of biochar, traced from kiln batch to farmer's field. Bad records are caught and assigned to someone to fix before they reach a verifier, and the audit pack is built in one click.</div>
+  <div class="tag">Independent prototype · simulated data modelled on public info about a corn-cob biochar facility in Medak, Telangana · not affiliated with Varaha__AUTHOR__</div>
+</div></header>
+<nav><div class="wrap">
+  <a href="#overview">Overview</a><a href="#checks">Checks</a><a href="#officers">Field officers</a>
+  <a href="#map">Map</a><a href="#fixlist">Fix list</a><a href="#ai">AI notes</a><a href="#pack">Audit pack</a><a href="#method">Method</a>
+</div></nav>
+
+<main class="wrap">
+  <section id="overview">
+    <h2>Overview</h2>
+    <p class="lead" id="period"></p>
+    <div class="grid kpis" id="kpis"></div>
+  </section>
+
+  <section id="checks">
+    <h2>Do the checks work?</h2>
+    <p class="lead">The simulated data has errors planted in it on purpose, and the script knows exactly which ones. This shows how many of them the checks caught, and how many clean records they wrongly flagged.</p>
+    <div class="card hero" id="hero"></div>
+    <div class="grid two" style="margin-top:14px">
+      <div class="card"><h3 style="margin:0 0 8px;font-size:15px">Issues found, by check</h3><div class="bars" id="bycheck"></div>
+        <div class="legend"><span><i style="background:var(--crit)"></i>Critical: credits at risk</span><span><i style="background:var(--major)"></i>Major: holds the delivery</span><span><i style="background:var(--minor)"></i>Minor: evidence gap</span></div></div>
+      <div class="card"><h3 style="margin:0 0 8px;font-size:15px">Check scorecard</h3><div class="scroll" style="max-height:360px"><table id="score"></table></div></div>
+    </div>
+  </section>
+
+  <section id="officers">
+    <h2>Field officers and weekly trend</h2>
+    <p class="lead">Finding which officer is struggling is a training problem to solve, not a data problem to fix one row at a time.</p>
+    <div class="grid two">
+      <div class="card chart"><h3 style="margin:0 0 8px;font-size:15px">Share of deliveries flagged, per officer</h3><div id="offchart"></div><p class="small muted" id="offnote"></p></div>
+      <div class="card chart"><h3 style="margin:0 0 8px;font-size:15px">Deliveries per week, and how many were flagged</h3><div id="weekchart"></div>
+        <div class="legend"><span><i style="background:#cfd8d2"></i>Deliveries</span><span><i style="background:var(--crit)"></i>Flagged</span></div></div>
+    </div>
+  </section>
+
+  <section id="map">
+    <h2>Where the biochar went</h2>
+    <p class="lead">Each dot is a delivery GPS point inside the project area. Red dots have an issue. Points far outside the area, such as (0, 0) or a swapped latitude and longitude, are listed below the map.</p>
+    <div class="card chart"><div id="mapchart"></div><div class="legend"><span><i style="background:var(--green)"></i>Clean delivery</span><span><i style="background:var(--crit)"></i>Flagged delivery</span><span><i style="background:var(--char)"></i>Facility</span></div><p class="small muted" id="offmap"></p></div>
+  </section>
+
+  <section id="fixlist">
+    <h2>Fix list</h2>
+    <p class="lead">Each issue has a reason it matters and the person who should fix it. Filter it, then download the list you need, for example one officer's list to send on WhatsApp.</p>
+    <div class="card">
+      <div class="filters">
+        <select id="fSev"><option value="">All severities</option><option>Critical</option><option>Major</option><option>Minor</option></select>
+        <select id="fCheck"><option value="">All checks</option></select>
+        <select id="fOff"><option value="">All officers</option></select>
+        <input id="fText" placeholder="Search record ID or detail…">
+        <button id="dl">Download CSV</button>
+      </div>
+      <div class="small muted" id="fCount" style="margin-bottom:6px"></div>
+      <div class="scroll"><table id="flags"></table></div>
+    </div>
+  </section>
+
+  <section id="ai">
+    <h2>AI on field notes, measured</h2>
+    <p class="lead">Officers write notes in Telugu, Hindi, English and mixes of these. Claude labels each note and gives a confidence score. Every label is checked against an answer key. Claude's label is accepted automatically only when its confidence is high; the rest go to a person.</p>
+    <div id="aibox"></div>
+  </section>
+
+  <section id="pack">
+    <h2>Audit pack</h2>
+    <p class="lead">The files a verifier or partner asks for, built from the same data.</p>
+    <div class="card" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+      <a class="btn" href="audit_pack/audit_pack.zip">Download audit pack (.zip)</a>
+      <a class="btn ghost" href="audit_pack/audit_summary.pdf">Summary PDF</a>
+      <a class="btn ghost" href="audit_pack/fix_list.csv">Fix list CSV</a>
+      <a class="btn ghost" href="audit_pack/claimable_deliveries.csv">Claimable deliveries CSV</a>
+      <a class="btn ghost" href="audit_pack/batch_mass_balance.csv">Batch mass balance CSV</a>
+    </div>
+  </section>
+
+  <section id="method">
+    <h2>Method and limits</h2>
+    <div class="grid two">
+      <div class="card"><h3 style="margin:0 0 6px;font-size:15px">How it works</h3>
+        <ul class="clean">
+          <li><b>Data:</b> a simulated quarter (Sep–Nov 2026) of batches, farmers and deliveries, generated in Python with a fixed seed so anyone can reproduce it.</li>
+          <li><b>Checks:</b> 10 checks written in plain SQL on SQLite. All thresholds sit in one settings table, so the ops team can change them without touching code.</li>
+          <li><b>Held vs claimable:</b> a delivery is held if it has a Critical or Major issue, or comes from a batch with a Critical issue.</li>
+          <li><b>AI:</b> the Claude API (or claude.ai) labels the notes. The answer key is never sent to the model.</li>
+        </ul></div>
+      <div class="card"><h3 style="margin:0 0 6px;font-size:15px">Honest limits</h3>
+        <ul class="clean">
+          <li>Catching every planted error is expected, because the checks were written for those errors. Real data will have problems nobody planned for, so the first job is to run this on real records and read the misses.</li>
+          <li>The yield, temperature and kg/acre limits are placeholder values. The real limits should come from the methodology and the facility's own history.</li>
+          <li>The project area is a box. The real version should use the registered project boundary and the plot outlines.</li>
+          <li><b>Next steps:</b> an offline field app so errors are blocked at entry, satellite checks that the plots are cultivated land, and a feed into the monitoring report.</li>
+        </ul></div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap">Built with Python, SQLite, vanilla JS/SVG and Claude. No real Varaha, farmer or field data is used, and all names are invented. Source code and steps to reproduce are in the repository README.</div></footer>
+
+<script id="data" type="application/json">__DATA__</script>
+<script>
+const D = JSON.parse(document.getElementById('data').textContent);
+const R = D.results, T = R.totals;
+const $ = s => document.querySelector(s);
+const fmt = n => n.toLocaleString('en-IN');
+const t1 = kg => (kg/1000).toFixed(1);
+const pct = x => (100*x).toFixed(0)+'%';
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const SEV = {Critical:'var(--crit)', Major:'var(--major)', Minor:'var(--minor)'};
+
+// ---- overview
+$('#period').textContent = `Simulated period ${T.period_start} to ${T.period_end}: ${fmt(T.batches)} kiln batches, ${fmt(T.farmers)} farmer records, ${fmt(T.deliveries)} deliveries.`;
+const kp = [
+  [t1(T.biochar_produced_kg)+' t', 'Biochar produced', `${T.batches} batches from corn cob`],
+  [t1(T.biochar_delivered_kg)+' t', 'Delivered to farmers', `${fmt(T.deliveries)} deliveries`],
+  [`<span class="good">${t1(T.claimable_kg)} t</span>`, 'Claimable now', `${pct(T.claimable_kg/T.biochar_delivered_kg)} of delivered`],
+  [`<span class="bad">${t1(T.held_kg)} t</span>`, 'Held until fixed', 'Critical or Major issue'],
+  [fmt(T.flags), 'Issues found', `${T.critical} critical · ${T.major} major · ${T.minor} minor`],
+];
+$('#kpis').innerHTML = kp.map(k => `<div class="card kpi"><div class="v">${k[0]}</div><div class="l">${k[1]}</div><div class="s">${k[2]}</div></div>`).join('');
+
+// ---- scorecard
+const S = R.scoring;
+$('#hero').innerHTML = `<div><div class="big">${S.caught}/${S.planted}</div><div class="muted">planted errors caught</div></div>
+  <div><div class="big" style="color:var(--ink)">${S.false_alarms}</div><div class="muted">false alarms on clean records</div></div>
+  <div style="flex:1;min-width:260px" class="small">A check that misses errors lets bad credits through. A check that raises false alarms wastes field visits. Both numbers matter, and both are tested here, not assumed.</div>`;
+const maxF = Math.max(...S.by_check.map(c => c.flagged));
+$('#bycheck').innerHTML = [...S.by_check].sort((a,b)=>b.flagged-a.flagged).map(c =>
+  `<div class="row"><div>${esc(c.label)}</div><div class="track"><div class="fill" style="width:${100*c.flagged/maxF}%;background:${SEV[c.severity]}"></div></div><div class="n" style="text-align:right">${c.flagged}</div></div>`).join('');
+$('#score').innerHTML = `<tr><th>Check</th><th class="n">Planted</th><th class="n">Caught</th><th class="n">False alarms</th></tr>` +
+  S.by_check.map(c => `<tr><td><span class="pill ${c.severity}">${c.severity[0]}</span> ${esc(c.label)}</td><td class="n">${c.planted}</td><td class="n">${c.caught}</td><td class="n">${c.false_alarms}</td></tr>`).join('');
+
+// ---- svg helpers
+const svg = (w,h,inner) => `<svg viewBox="0 0 ${w} ${h}" role="img">${inner}</svg>`;
+const txt = (x,y,s,a='start',extra='') => `<text x="${x}" y="${y}" font-size="11" fill="#6a6f6b" text-anchor="${a}" ${extra}>${esc(s)}</text>`;
+
+// ---- officers
+(() => {
+  const O = R.officers, W=520, H=250, L=46, B=28, top=12;
+  const mx = Math.max(...O.map(o=>o.rate))*1.15;
+  const bw = (W-L-10)/O.length;
+  const y = v => top + (H-top-B)*(1-v/mx);
+  let g = '';
+  for (let i=0;i<=4;i++){ const v=mx*i/4; g+=`<line x1="${L}" x2="${W-6}" y1="${y(v)}" y2="${y(v)}" stroke="#eee9df"/>`+txt(L-6,y(v)+4,pct(v),'end'); }
+  O.forEach((o,i)=>{ const x=L+i*bw+bw*0.18, w=bw*0.64;
+    g+=`<rect x="${x}" y="${y(o.rate)}" width="${w}" height="${H-B-y(o.rate)}" rx="3" fill="${o.outlier?'var(--crit)':'#9db8a6'}"><title>${o.officer_id}: ${o.flagged} of ${o.deliveries} deliveries flagged</title></rect>`;
+    g+=txt(x+w/2,y(o.rate)-5,pct(o.rate),'middle', o.outlier?'font-weight="700" fill="#b4362b"':'');
+    g+=txt(x+w/2,H-B+16,o.officer_id,'middle'); });
+  const m = R.officer_median_rate;
+  g+=`<line x1="${L}" x2="${W-6}" y1="${y(m)}" y2="${y(m)}" stroke="#1f2a24" stroke-dasharray="4 4"/>`;
+  $('#offchart').innerHTML = svg(W,H,g);
+  const out = O.filter(o=>o.outlier);
+  $('#offnote').textContent = `Dashed line: team median (${pct(m)}). ` + (out.length ? `${out.map(o=>o.officer_id).join(', ')} is more than 2.5× the team median. The next step is a refresher session and a supervisor spot-check, not just fixing rows.` : 'No officer stands out.');
+})();
+
+// ---- weeks
+(() => {
+  const Wk = R.weeks, W=520, H=250, L=36, B=30, top=10;
+  const mx = Math.max(...Wk.map(w=>w.deliveries))*1.1, bw=(W-L-6)/Wk.length;
+  const y = v => top + (H-top-B)*(1-v/mx);
+  let g='';
+  for (let i=0;i<=4;i++){ const v=mx*i/4; g+=`<line x1="${L}" x2="${W-6}" y1="${y(v)}" y2="${y(v)}" stroke="#eee9df"/>`+txt(L-6,y(v)+4,Math.round(v),'end'); }
+  Wk.forEach((w,i)=>{ const x=L+i*bw+bw*.15, bwi=bw*.7;
+    g+=`<rect x="${x}" y="${y(w.deliveries)}" width="${bwi}" height="${H-B-y(w.deliveries)}" rx="2" fill="#cfd8d2"><title>${w.week}: ${w.deliveries} deliveries, ${w.flagged} flagged</title></rect>`;
+    g+=`<rect x="${x}" y="${y(w.flagged)}" width="${bwi}" height="${H-B-y(w.flagged)}" rx="2" fill="var(--crit)"/>`;
+    if (i%2===0) g+=txt(x+bwi/2,H-B+16,w.week.slice(5),'middle'); });
+  $('#weekchart').innerHTML = svg(W,H,g);
+})();
+
+// ---- map
+(() => {
+  const st = R.settings, pad=0.03;
+  const box = {a:st.lat_min-pad, b:st.lat_max+pad, c:st.lon_min-pad, d:st.lon_max+pad};
+  const W=900, H=Math.round(W*(box.b-box.a)/((box.d-box.c)*Math.cos(18*Math.PI/180)));
+  const X = lon => (lon-box.c)/(box.d-box.c)*W, Y = lat => H-(lat-box.a)/(box.b-box.a)*H;
+  let g = `<rect width="${W}" height="${H}" fill="#faf8f3"/>`;
+  g += `<rect x="${X(st.lon_min)}" y="${Y(st.lat_max)}" width="${X(st.lon_max)-X(st.lon_min)}" height="${Y(st.lat_min)-Y(st.lat_max)}" fill="none" stroke="#1f2a24" stroke-dasharray="6 5"/>`;
+  g += txt(X(st.lon_min)+6, Y(st.lat_max)+16, 'Project area (approx.)');
+  const flagged = new Set(D.flags.filter(f=>f.record_type==='delivery').map(f=>f.record_id));
+  let off = [];
+  const pts = D.points.slice().sort((a,b)=>flagged.has(a[0])-flagged.has(b[0]));
+  pts.forEach(p => { const [id,lat,lon] = p;
+    if (lat<box.a||lat>box.b||lon<box.c||lon>box.d){ off.push(`${id} (${lat}, ${lon})`); return; }
+    const f = flagged.has(id);
+    g += `<circle cx="${X(lon).toFixed(1)}" cy="${Y(lat).toFixed(1)}" r="${f?5:3.2}" fill="${f?'#b4362b':'#2f7d4f'}" fill-opacity="${f?.95:.55}"><title>${id}${f?' – flagged':''}</title></circle>`; });
+  D.mandals.forEach(m => g += txt(X(m[2])+6, Y(m[1])-6, m[0], 'start', 'font-size="10.5" fill="#8a8f8a"'));
+  g += `<rect x="${X(D.facility[1])-6}" y="${Y(D.facility[0])-6}" width="12" height="12" fill="#1f2a24" transform="rotate(45 ${X(D.facility[1])} ${Y(D.facility[0])})"/>` + txt(X(D.facility[1])+10, Y(D.facility[0])+4, 'Facility', 'start', 'font-weight="600" fill="#1f2a24"');
+  $('#mapchart').innerHTML = svg(W,H,g);
+  $('#offmap').textContent = off.length ? `Off the map (${off.length}): ${off.join(' · ')}` : '';
+})();
+
+// ---- fix list
+(() => {
+  const F = D.flags;
+  const uniq = k => [...new Set(F.map(f=>f[k]).filter(Boolean))].sort();
+  uniq('check_label').forEach(c => $('#fCheck').insertAdjacentHTML('beforeend', `<option>${esc(c)}</option>`));
+  uniq('officer_id').forEach(c => $('#fOff').insertAdjacentHTML('beforeend', `<option>${esc(c)}</option>`));
+  let cur = F;
+  const render = () => {
+    const s=$('#fSev').value, c=$('#fCheck').value, o=$('#fOff').value, q=$('#fText').value.toLowerCase();
+    cur = F.filter(f => (!s||f.severity===s) && (!c||f.check_label===c) && (!o||f.officer_id===o) &&
+      (!q || (f.record_id+' '+f.detail).toLowerCase().includes(q)));
+    $('#fCount').textContent = `${cur.length} of ${F.length} issues`;
+    $('#flags').innerHTML = `<tr><th>Severity</th><th>Check</th><th>Record</th><th>Officer</th><th>What's wrong</th><th>Fix</th></tr>` +
+      cur.map(f => `<tr><td><span class="pill ${f.severity}">${f.severity}</span></td><td>${esc(f.check_label)}</td><td><b>${esc(f.record_id)}</b><div class="small muted">${esc(f.date)}</div></td><td>${esc(f.officer_id)||'<span class="muted">facility</span>'}</td><td>${esc(f.detail)}<div class="small muted">${esc(f.why_it_matters)}</div></td><td class="small">${esc(f.suggested_fix)}</td></tr>`).join('');
+  };
+  ['#fSev','#fCheck','#fOff'].forEach(s => $(s).addEventListener('change', render));
+  $('#fText').addEventListener('input', render);
+  $('#dl').addEventListener('click', () => {
+    const cols = Object.keys(F[0]);
+    const q = v => '"' + String(v ?? '').replace(/"/g,'""') + '"';
+    const csv = '﻿' + [cols.join(','), ...cur.map(f => cols.map(k=>q(f[k])).join(','))].join('\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([csv], {type:'text/csv'}));
+    a.download = 'fix_list' + ($('#fOff').value ? '_'+$('#fOff').value : '') + '.csv';
+    a.click();
+  });
+  render();
+})();
+
+// ---- AI
+(() => {
+  const A = D.ai, b = A.baseline, c = A.claude;
+  const LANG = {en:'English', te:'Telugu', hi:'Hindi', mix:'Mixed (Tenglish)'};
+  const langs = Object.keys(b.by_language);
+  let h = `<div class="grid two"><div class="card"><h3 style="margin:0 0 8px;font-size:15px">Accuracy by language</h3>
+    <table><tr><th>Language</th><th class="n">Notes</th><th class="n">Keyword rules</th><th class="n">Claude</th></tr>` +
+    langs.map(l => `<tr><td>${LANG[l]||l}</td><td class="n">${b.by_language[l].n}</td><td class="n">${pct(b.by_language[l].accuracy)}</td><td class="n">${c?pct(c.by_language[l].accuracy):'–'}</td></tr>`).join('') +
+    `<tr><td>Tricky notes (mixed signals)</td><td class="n">${b.hard_cases.n}</td><td class="n">${pct(b.hard_cases.accuracy)}</td><td class="n">${c?pct(c.hard_cases.accuracy):'–'}</td></tr>` +
+    `<tr><td><b>All notes</b></td><td class="n"><b>${b.total}</b></td><td class="n"><b>${pct(b.accuracy)}</b></td><td class="n"><b>${c?pct(c.accuracy):'–'}</b></td></tr></table>
+    <p class="small muted">The keyword rules are what you get without AI: they handle English well and fail on Telugu and Hindi.</p></div>`;
+  if (c) {
+    const r = c.routing;
+    h += `<div class="card"><h3 style="margin:0 0 8px;font-size:15px">When to trust the output</h3>
+      <p style="margin:0 0 8px">Rule: auto-accept a label only if Claude's confidence is ≥ ${A.threshold}.</p>
+      <ul class="clean"><li><b>${r.auto_accepted}</b> notes auto-accepted, <b>${r.auto_accuracy==null?'–':pct(r.auto_accuracy)}</b> of them correct</li>
+      <li><b>${r.sent_to_human}</b> sent to a person, which caught <b>${r.errors_caught_by_review}</b> wrong labels</li>
+      <li><b>${r.errors_that_slipped_through}</b> wrong labels still got through. The ops lead should spot-check a sample of auto-accepted notes every week</li></ul>
+      <p class="small muted">Model: ${esc(c.model)}</p></div></div>`;
+    if (c.errors.length) h += `<div class="card" style="margin-top:14px"><h3 style="margin:0 0 8px;font-size:15px">Where Claude got it wrong</h3><div class="scroll" style="max-height:300px"><table><tr><th>Note</th><th>Claude said</th><th>Answer key</th><th class="n">Conf.</th></tr>` +
+      c.errors.map(e => `<tr><td>${esc(e.text)}<div class="small muted">${esc(e.english)}</div></td><td>${esc(e.predicted)}</td><td>${esc(e.true)}</td><td class="n">${e.confidence==null?'–':e.confidence.toFixed(2)}</td></tr>`).join('') + `</table></div></div>`;
+  } else {
+    h += `<div class="card note"><b>Claude results not added yet.</b> Run <code>python ai/tag_notes.py api</code>, or paste <code>ai/prompt_for_claude_ai.txt</code> into claude.ai and save the reply as <code>ai/claude_labels.json</code>. Then run <code>python run.py</code>.</div></div>`;
+  }
+  $('#aibox').innerHTML = h;
+})();
+</script>
+</body>
+</html>

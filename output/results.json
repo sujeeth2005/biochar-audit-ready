@@ -1,0 +1,290 @@
+{
+  "generated_at": "2026-12-14T16:57",
+  "settings": {
+    "yield_min": 0.18,
+    "yield_max": 0.36,
+    "temp_min": 450,
+    "temp_max": 750,
+    "max_kg_per_acre": 400,
+    "max_speed_kmh": 60,
+    "lat_min": 17.7,
+    "lat_max": 18.25,
+    "lon_min": 78.0,
+    "lon_max": 78.55
+  },
+  "totals": {
+    "batches": 182,
+    "farmers": 630,
+    "deliveries": 648,
+    "biochar_produced_kg": 143240,
+    "biochar_delivered_kg": 121430,
+    "claimable_kg": 105130,
+    "held_kg": 16300,
+    "flags": 104,
+    "records_flagged": 104,
+    "critical": 25,
+    "major": 53,
+    "minor": 26,
+    "period_start": "2026-09-02",
+    "period_end": "2026-11-30"
+  },
+  "scoring": {
+    "planted": 104,
+    "caught": 104,
+    "false_alarms": 0,
+    "missed": 0,
+    "by_check": [
+      {
+        "check": "batch_overdrawn",
+        "label": "Batch over-drawn",
+        "severity": "Critical",
+        "planted": 4,
+        "flagged": 4,
+        "caught": 4,
+        "false_alarms": 0,
+        "missed": 0,
+        "false_alarm_ids": [],
+        "missed_ids": []
+      },
+      {
+        "check": "yield_out_of_range",
+        "label": "Yield out of range",
+        "severity": "Critical",
+        "planted": 5,
+        "flagged": 5,
+        "caught": 5,
+        "false_alarms": 0,
+        "missed": 0,
+        "false_alarm_ids": [],
+        "missed_ids": []
+      },
+      {
+        "check": "delivery_before_production",
+        "label": "Delivered before produced",
+        "severity": "Critical",
+        "planted": 6,
+        "flagged": 6,
+        "caught": 6,
+        "false_alarms": 0,
+        "missed": 0,
+        "false_alarm_ids": [],
+        "missed_ids": []
+      },
+      {
+        "check": "duplicate_farmer",
+        "label": "Duplicate farmer",
+        "severity": "Critical",
+        "planted": 10,
+        "flagged": 10,
+        "caught": 10,
+        "false_alarms": 0,
+        "missed": 0,
+        "false_alarm_ids": [],
+        "missed_ids": []
+      },
+      {
+        "check": "gps_outside_area",
+        "label": "GPS outside project area",
+        "severity": "Major",
+        "planted": 16,
+        "flagged": 16,
+        "caught": 16,
+        "false_alarms": 0,
+        "missed": 0,
+        "false_alarm_ids": [],
+        "missed_ids": []
+      },
+      {
+        "check": "impossible_travel",
+        "label": "Impossible travel",
+        "severity": "Major",
+        "planted": 8,
+        "flagged": 8,
+        "caught": 8,
+        "false_alarms": 0,
+        "missed": 0,
+        "false_alarm_ids": [],
+        "missed_ids": []
+      },
+      {
+        "check": "missing_consent",
+        "label": "Missing consent",
+        "severity": "Major",
+        "planted": 15,
+        "flagged": 15,
+        "caught": 15,
+        "false_alarms": 0,
+        "missed": 0,
+        "false_alarm_ids": [],
+        "missed_ids": []
+      },
+      {
+        "check": "application_rate_outlier",
+        "label": "Application rate outlier",
+        "severity": "Major",
+        "planted": 10,
+        "flagged": 10,
+        "caught": 10,
+        "false_alarms": 0,
+        "missed": 0,
+        "false_alarm_ids": [],
+        "missed_ids": []
+      },
+      {
+        "check": "kiln_temp_out_of_range",
+        "label": "Kiln temperature",
+        "severity": "Major",
+        "planted": 4,
+        "flagged": 4,
+        "caught": 4,
+        "false_alarms": 0,
+        "missed": 0,
+        "false_alarm_ids": [],
+        "missed_ids": []
+      },
+      {
+        "check": "missing_photo",
+        "label": "Missing photo",
+        "severity": "Minor",
+        "planted": 26,
+        "flagged": 26,
+        "caught": 26,
+        "false_alarms": 0,
+        "missed": 0,
+        "false_alarm_ids": [],
+        "missed_ids": []
+      }
+    ]
+  },
+  "officers": [
+    {
+      "officer_id": "FO-01",
+      "deliveries": 84,
+      "flagged": 3,
+      "rate": 0.0357,
+      "outlier": false
+    },
+    {
+      "officer_id": "FO-02",
+      "deliveries": 85,
+      "flagged": 2,
+      "rate": 0.0235,
+      "outlier": false
+    },
+    {
+      "officer_id": "FO-03",
+      "deliveries": 77,
+      "flagged": 4,
+      "rate": 0.0519,
+      "outlier": false
+    },
+    {
+      "officer_id": "FO-04",
+      "deliveries": 70,
+      "flagged": 5,
+      "rate": 0.0714,
+      "outlier": false
+    },
+    {
+      "officer_id": "FO-05",
+      "deliveries": 77,
+      "flagged": 11,
+      "rate": 0.1429,
+      "outlier": false
+    },
+    {
+      "officer_id": "FO-06",
+      "deliveries": 73,
+      "flagged": 5,
+      "rate": 0.0685,
+      "outlier": false
+    },
+    {
+      "officer_id": "FO-07",
+      "deliveries": 91,
+      "flagged": 43,
+      "rate": 0.4725,
+      "outlier": true
+    },
+    {
+      "officer_id": "FO-08",
+      "deliveries": 91,
+      "flagged": 8,
+      "rate": 0.0879,
+      "outlier": false
+    }
+  ],
+  "officer_median_rate": 0.06995000000000001,
+  "weeks": [
+    {
+      "week": "2026-W36",
+      "deliveries": 32,
+      "flagged": 4
+    },
+    {
+      "week": "2026-W37",
+      "deliveries": 48,
+      "flagged": 7
+    },
+    {
+      "week": "2026-W38",
+      "deliveries": 53,
+      "flagged": 6
+    },
+    {
+      "week": "2026-W39",
+      "deliveries": 49,
+      "flagged": 6
+    },
+    {
+      "week": "2026-W40",
+      "deliveries": 51,
+      "flagged": 6
+    },
+    {
+      "week": "2026-W41",
+      "deliveries": 52,
+      "flagged": 7
+    },
+    {
+      "week": "2026-W42",
+      "deliveries": 45,
+      "flagged": 6
+    },
+    {
+      "week": "2026-W43",
+      "deliveries": 54,
+      "flagged": 9
+    },
+    {
+      "week": "2026-W44",
+      "deliveries": 41,
+      "flagged": 2
+    },
+    {
+      "week": "2026-W45",
+      "deliveries": 44,
+      "flagged": 6
+    },
+    {
+      "week": "2026-W46",
+      "deliveries": 54,
+      "flagged": 10
+    },
+    {
+      "week": "2026-W47",
+      "deliveries": 56,
+      "flagged": 7
+    },
+    {
+      "week": "2026-W48",
+      "deliveries": 62,
+      "flagged": 5
+    },
+    {
+      "week": "2026-W49",
+      "deliveries": 7,
+      "flagged": 0
+    }
+  ]
+}

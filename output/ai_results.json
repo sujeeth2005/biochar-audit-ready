@@ -1,0 +1,311 @@
+{
+  "threshold": 0.8,
+  "label_counts": {
+    "quantity_dispute": 25,
+    "transport_delay": 20,
+    "consent_issue": 14,
+    "quality_complaint": 20,
+    "no_issue": 58,
+    "farmer_unavailable": 13
+  },
+  "languages": {
+    "en": 70,
+    "mix": 24,
+    "te": 39,
+    "hi": 17
+  },
+  "baseline": {
+    "accuracy": 0.7067,
+    "correct": 106,
+    "total": 150,
+    "by_language": {
+      "en": {
+        "accuracy": 1.0,
+        "n": 70
+      },
+      "hi": {
+        "accuracy": 0.2353,
+        "n": 17
+      },
+      "mix": {
+        "accuracy": 0.7083,
+        "n": 24
+      },
+      "te": {
+        "accuracy": 0.3846,
+        "n": 39
+      }
+    },
+    "hard_cases": {
+      "accuracy": 0.625,
+      "n": 16
+    },
+    "errors": [
+      {
+        "note_id": "N0004",
+        "text": "Biochar ok, kani konchem tadiga undi.",
+        "predicted": "no_issue",
+        "true": "quality_complaint"
+      },
+      {
+        "note_id": "N0006",
+        "text": "లారీ ఆలస్యంగా వచ్చింది, కానీ రైతు సంతోషంగా ఉన్నారు.",
+        "predicted": "no_issue",
+        "true": "transport_delay"
+      },
+      {
+        "note_id": "N0007",
+        "text": "किसान खेत पर नहीं मिले, पड़ोसी को दे दिया।",
+        "predicted": "no_issue",
+        "true": "farmer_unavailable"
+      },
+      {
+        "note_id": "N0012",
+        "text": "Biochar ok, kani konchem tadiga undi.",
+        "predicted": "no_issue",
+        "true": "quality_complaint"
+      },
+      {
+        "note_id": "N0014",
+        "text": "లారీ ఆలస్యంగా వచ్చింది, కానీ రైతు సంతోషంగా ఉన్నారు.",
+        "predicted": "no_issue",
+        "true": "transport_delay"
+      },
+      {
+        "note_id": "N0015",
+        "text": "किसान खेत पर नहीं मिले, पड़ोसी को दे दिया।",
+        "predicted": "no_issue",
+        "true": "farmer_unavailable"
+      },
+      {
+        "note_id": "N0022",
+        "text": "ट्रैक्टर खराब हो गया, डिलीवरी में देरी हुई।",
+        "predicted": "no_issue",
+        "true": "transport_delay"
+      },
+      {
+        "note_id": "N0026",
+        "text": "Slip lo 8 bags, kani raithu 6 bags ani antunnaru.",
+        "predicted": "no_issue",
+        "true": "quantity_dispute"
+      },
+      {
+        "note_id": "N0027",
+        "text": "బయోచార్ తడిగా ఉంది, రైతు ఫిర్యాదు చేశారు.",
+        "predicted": "no_issue",
+        "true": "quality_complaint"
+      },
+      {
+        "note_id": "N0028",
+        "text": "బస్తాలు తక్కువ వచ్చాయి అని రైతు చెప్పారు.",
+        "predicted": "no_issue",
+        "true": "quantity_dispute"
+      },
+      {
+        "note_id": "N0029",
+        "text": "किसान ने फॉर्म पर साइन करने से मना कर दिया।",
+        "predicted": "no_issue",
+        "true": "consent_issue"
+      },
+      {
+        "note_id": "N0032",
+        "text": "ట్రాక్టర్ పాడైంది, డెలివరీ ఆలస్యం అయింది.",
+        "predicted": "no_issue",
+        "true": "transport_delay"
+      },
+      {
+        "note_id": "N0033",
+        "text": "ట్రాక్టర్ పాడైంది, డెలివరీ ఆలస్యం అయింది.",
+        "predicted": "no_issue",
+        "true": "transport_delay"
+      },
+      {
+        "note_id": "N0035",
+        "text": "బయోచార్ తడిగా ఉంది, రైతు ఫిర్యాదు చేశారు.",
+        "predicted": "no_issue",
+        "true": "quality_complaint"
+      },
+      {
+        "note_id": "N0036",
+        "text": "किसान का कहना है कि बोरियां कम आईं।",
+        "predicted": "no_issue",
+        "true": "quantity_dispute"
+      },
+      {
+        "note_id": "N0037",
+        "text": "Slip lo 8 bags, kani raithu 6 bags ani antunnaru.",
+        "predicted": "no_issue",
+        "true": "quantity_dispute"
+      },
+      {
+        "note_id": "N0038",
+        "text": "Slip lo 8 bags, kani raithu 6 bags ani antunnaru.",
+        "predicted": "no_issue",
+        "true": "quantity_dispute"
+      },
+      {
+        "note_id": "N0040",
+        "text": "రైతు సంతకం పెట్టడానికి ఒప్పుకోలేదు.",
+        "predicted": "no_issue",
+        "true": "consent_issue"
+      },
+      {
+        "note_id": "N0043",
+        "text": "बायोचार गीला था, किसान ने शिकायत की।",
+        "predicted": "no_issue",
+        "true": "quality_complaint"
+      },
+      {
+        "note_id": "N0049",
+        "text": "किसान का कहना है कि बोरियां कम आईं।",
+        "predicted": "no_issue",
+        "true": "quantity_dispute"
+      },
+      {
+        "note_id": "N0052",
+        "text": "Slip lo 8 bags, kani raithu 6 bags ani antunnaru.",
+        "predicted": "no_issue",
+        "true": "quantity_dispute"
+      },
+      {
+        "note_id": "N0053",
+        "text": "బస్తాలు తక్కువ వచ్చాయి అని రైతు చెప్పారు.",
+        "predicted": "no_issue",
+        "true": "quantity_dispute"
+      },
+      {
+        "note_id": "N0060",
+        "text": "రైతు ఇంట్లో లేరు, రేపు మళ్ళీ వస్తాను.",
+        "predicted": "no_issue",
+        "true": "farmer_unavailable"
+      },
+      {
+        "note_id": "N0063",
+        "text": "किसान का कहना है कि बोरियां कम आईं।",
+        "predicted": "no_issue",
+        "true": "quantity_dispute"
+      },
+      {
+        "note_id": "N0069",
+        "text": "బస్తాలు తక్కువ వచ్చాయి అని రైతు చెప్పారు.",
+        "predicted": "no_issue",
+        "true": "quantity_dispute"
+      },
+      {
+        "note_id": "N0074",
+        "text": "బయోచార్ తడిగా ఉంది, రైతు ఫిర్యాదు చేశారు.",
+        "predicted": "no_issue",
+        "true": "quality_complaint"
+      },
+      {
+        "note_id": "N0077",
+        "text": "బయోచార్ తడిగా ఉంది, రైతు ఫిర్యాదు చేశారు.",
+        "predicted": "no_issue",
+        "true": "quality_complaint"
+      },
+      {
+        "note_id": "N0078",
+        "text": "బయోచార్ తడిగా ఉంది, రైతు ఫిర్యాదు చేశారు.",
+        "predicted": "no_issue",
+        "true": "quality_complaint"
+      },
+      {
+        "note_id": "N0079",
+        "text": "किसान घर पर नहीं थे, कल फिर आऊंगा।",
+        "predicted": "no_issue",
+        "true": "farmer_unavailable"
+      },
+      {
+        "note_id": "N0081",
+        "text": "किसान का कहना है कि बोरियां कम आईं।",
+        "predicted": "no_issue",
+        "true": "quantity_dispute"
+      },
+      {
+        "note_id": "N0103",
+        "text": "Farmer oorlo ledu, wife cheppindi next week randi.",
+        "predicted": "no_issue",
+        "true": "farmer_unavailable"
+      },
+      {
+        "note_id": "N0104",
+        "text": "ट्रैक्टर खराब हो गया, डिलीवरी में देरी हुई।",
+        "predicted": "no_issue",
+        "true": "transport_delay"
+      },
+      {
+        "note_id": "N0107",
+        "text": "బస్తాలు తక్కువ వచ్చాయి అని రైతు చెప్పారు.",
+        "predicted": "no_issue",
+        "true": "quantity_dispute"
+      },
+      {
+        "note_id": "N0109",
+        "text": "బస్తాలు తక్కువ వచ్చాయి అని రైతు చెప్పారు.",
+        "predicted": "no_issue",
+        "true": "quantity_dispute"
+      },
+      {
+        "note_id": "N0113",
+        "text": "किसान का कहना है कि बोरियां कम आईं।",
+        "predicted": "no_issue",
+        "true": "quantity_dispute"
+      },
+      {
+        "note_id": "N0114",
+        "text": "రైతు ఇంట్లో లేరు, రేపు మళ్ళీ వస్తాను.",
+        "predicted": "no_issue",
+        "true": "farmer_unavailable"
+      },
+      {
+        "note_id": "N0120",
+        "text": "బయోచార్ తడిగా ఉంది, రైతు ఫిర్యాదు చేశారు.",
+        "predicted": "no_issue",
+        "true": "quality_complaint"
+      },
+      {
+        "note_id": "N0123",
+        "text": "బస్తాలు తక్కువ వచ్చాయి అని రైతు చెప్పారు.",
+        "predicted": "no_issue",
+        "true": "quantity_dispute"
+      },
+      {
+        "note_id": "N0124",
+        "text": "రైతు ఇంట్లో లేరు, రేపు మళ్ళీ వస్తాను.",
+        "predicted": "no_issue",
+        "true": "farmer_unavailable"
+      },
+      {
+        "note_id": "N0139",
+        "text": "ट्रैक्टर खराब हो गया, डिलीवरी में देरी हुई।",
+        "predicted": "no_issue",
+        "true": "transport_delay"
+      },
+      {
+        "note_id": "N0140",
+        "text": "బయోచార్ తడిగా ఉంది, రైతు ఫిర్యాదు చేశారు.",
+        "predicted": "no_issue",
+        "true": "quality_complaint"
+      },
+      {
+        "note_id": "N0142",
+        "text": "రైతు ఫోన్ ఎత్తలేదు, పొలం దగ్గర ఎవరూ లేరు.",
+        "predicted": "no_issue",
+        "true": "farmer_unavailable"
+      },
+      {
+        "note_id": "N0144",
+        "text": "బస్తాలు తక్కువ వచ్చాయి అని రైతు చెప్పారు.",
+        "predicted": "no_issue",
+        "true": "quantity_dispute"
+      },
+      {
+        "note_id": "N0145",
+        "text": "ట్రాక్టర్ పాడైంది, డెలివరీ ఆలస్యం అయింది.",
+        "predicted": "no_issue",
+        "true": "transport_delay"
+      }
+    ]
+  },
+  "claude": null
+}

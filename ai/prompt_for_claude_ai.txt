@@ -1,0 +1,625 @@
+You are helping the operations team of a biochar carbon-removal project in Telangana, India.
+Field officers write short notes after delivering biochar to smallholder farmers. Notes may be in
+Telugu, Hindi, English, or Telugu/Hindi written in English letters.
+
+Give each note exactly one label:
+- no_issue: delivery went fine, nothing to act on
+- farmer_unavailable: farmer absent / unreachable / someone else received it
+- quantity_dispute: bags or weight do not match the slip
+- transport_delay: vehicle, road, weather or driver delay
+- quality_complaint: biochar wet, dusty, lumpy, stones, smell
+- consent_issue: consent form not signed, refused, or signer not the farmer
+
+If a note mentions more than one thing, pick the one the ops team must act on
+(a consent or quantity problem matters more than a delay that was already resolved).
+
+For each note also give:
+- confidence: a number from 0 to 1 for how sure you are of the label
+- english: a one-line English translation or summary
+
+Reply with ONLY a JSON array, no other text, like:
+[{"note_id": "N0001", "label": "no_issue", "confidence": 0.95, "english": "..."}]
+
+Notes:
+[
+ {
+  "note_id": "N0001",
+  "text": "Delivered but farmer said bags felt light, will weigh tomorrow."
+ },
+ {
+  "note_id": "N0002",
+  "text": "Reached late because of rain, farmer was fine with it."
+ },
+ {
+  "note_id": "N0003",
+  "text": "Son received it, father will sign the form when he is back."
+ },
+ {
+  "note_id": "N0004",
+  "text": "Biochar ok, kani konchem tadiga undi."
+ },
+ {
+  "note_id": "N0005",
+  "text": "Farmer happy but asked for more next time."
+ },
+ {
+  "note_id": "N0006",
+  "text": "లారీ ఆలస్యంగా వచ్చింది, కానీ రైతు సంతోషంగా ఉన్నారు."
+ },
+ {
+  "note_id": "N0007",
+  "text": "किसान खेत पर नहीं मिले, पड़ोसी को दे दिया।"
+ },
+ {
+  "note_id": "N0008",
+  "text": "Weighed again at plot, 40 kg short."
+ },
+ {
+  "note_id": "N0009",
+  "text": "Delivered but farmer said bags felt light, will weigh tomorrow."
+ },
+ {
+  "note_id": "N0010",
+  "text": "Reached late because of rain, farmer was fine with it."
+ },
+ {
+  "note_id": "N0011",
+  "text": "Son received it, father will sign the form when he is back."
+ },
+ {
+  "note_id": "N0012",
+  "text": "Biochar ok, kani konchem tadiga undi."
+ },
+ {
+  "note_id": "N0013",
+  "text": "Farmer happy but asked for more next time."
+ },
+ {
+  "note_id": "N0014",
+  "text": "లారీ ఆలస్యంగా వచ్చింది, కానీ రైతు సంతోషంగా ఉన్నారు."
+ },
+ {
+  "note_id": "N0015",
+  "text": "किसान खेत पर नहीं मिले, पड़ोसी को दे दिया।"
+ },
+ {
+  "note_id": "N0016",
+  "text": "Weighed again at plot, 40 kg short."
+ },
+ {
+  "note_id": "N0017",
+  "text": "Vehicle late vachindi, driver leave lo unnadu."
+ },
+ {
+  "note_id": "N0018",
+  "text": "Farmer not at home, will come back tomorrow."
+ },
+ {
+  "note_id": "N0019",
+  "text": "Done. Farmer asked when next lot comes."
+ },
+ {
+  "note_id": "N0020",
+  "text": "అంతా బాగుంది, డెలివరీ పూర్తయింది."
+ },
+ {
+  "note_id": "N0021",
+  "text": "రైతు సంతోషంగా ఉన్నారు, బయోచార్ పొలంలో వేశారు."
+ },
+ {
+  "note_id": "N0022",
+  "text": "ट्रैक्टर खराब हो गया, डिलीवरी में देरी हुई।"
+ },
+ {
+  "note_id": "N0023",
+  "text": "Delivered and spread in field, farmer happy."
+ },
+ {
+  "note_id": "N0024",
+  "text": "Bags lo stones unnayi ani raithu complaint chesaru."
+ },
+ {
+  "note_id": "N0025",
+  "text": "అంతా బాగుంది, డెలివరీ పూర్తయింది."
+ },
+ {
+  "note_id": "N0026",
+  "text": "Slip lo 8 bags, kani raithu 6 bags ani antunnaru."
+ },
+ {
+  "note_id": "N0027",
+  "text": "బయోచార్ తడిగా ఉంది, రైతు ఫిర్యాదు చేశారు."
+ },
+ {
+  "note_id": "N0028",
+  "text": "బస్తాలు తక్కువ వచ్చాయి అని రైతు చెప్పారు."
+ },
+ {
+  "note_id": "N0029",
+  "text": "किसान ने फॉर्म पर साइन करने से मना कर दिया।"
+ },
+ {
+  "note_id": "N0030",
+  "text": "Weight on slip does not match, farmer counted fewer bags."
+ },
+ {
+  "note_id": "N0031",
+  "text": "Done. Farmer asked when next lot comes."
+ },
+ {
+  "note_id": "N0032",
+  "text": "ట్రాక్టర్ పాడైంది, డెలివరీ ఆలస్యం అయింది."
+ },
+ {
+  "note_id": "N0033",
+  "text": "ట్రాక్టర్ పాడైంది, డెలివరీ ఆలస్యం అయింది."
+ },
+ {
+  "note_id": "N0034",
+  "text": "Tractor broke down on the way, delivered late."
+ },
+ {
+  "note_id": "N0035",
+  "text": "బయోచార్ తడిగా ఉంది, రైతు ఫిర్యాదు చేశారు."
+ },
+ {
+  "note_id": "N0036",
+  "text": "किसान का कहना है कि बोरियां कम आईं।"
+ },
+ {
+  "note_id": "N0037",
+  "text": "Slip lo 8 bags, kani raithu 6 bags ani antunnaru."
+ },
+ {
+  "note_id": "N0038",
+  "text": "Slip lo 8 bags, kani raithu 6 bags ani antunnaru."
+ },
+ {
+  "note_id": "N0039",
+  "text": "सब ठीक है, किसान ने बायोचार खेत में डाल दिया।"
+ },
+ {
+  "note_id": "N0040",
+  "text": "రైతు సంతకం పెట్టడానికి ఒప్పుకోలేదు."
+ },
+ {
+  "note_id": "N0041",
+  "text": "రైతు సంతోషంగా ఉన్నారు, బయోచార్ పొలంలో వేశారు."
+ },
+ {
+  "note_id": "N0042",
+  "text": "అంతా బాగుంది, డెలివరీ పూర్తయింది."
+ },
+ {
+  "note_id": "N0043",
+  "text": "बायोचार गीला था, किसान ने शिकायत की।"
+ },
+ {
+  "note_id": "N0044",
+  "text": "అంతా బాగుంది, డెలివరీ పూర్తయింది."
+ },
+ {
+  "note_id": "N0045",
+  "text": "Vehicle late vachindi, driver leave lo unnadu."
+ },
+ {
+  "note_id": "N0046",
+  "text": "All good. Farmer helped unload the bags."
+ },
+ {
+  "note_id": "N0047",
+  "text": "Done. Farmer asked when next lot comes."
+ },
+ {
+  "note_id": "N0048",
+  "text": "Nobody at the plot, called twice, no answer."
+ },
+ {
+  "note_id": "N0049",
+  "text": "किसान का कहना है कि बोरियां कम आईं।"
+ },
+ {
+  "note_id": "N0050",
+  "text": "Road flooded near tank, reached plot after 4 pm."
+ },
+ {
+  "note_id": "N0051",
+  "text": "Form meeda sign cheyyanu annaru, mundu panchayat lo adugutha annaru."
+ },
+ {
+  "note_id": "N0052",
+  "text": "Slip lo 8 bags, kani raithu 6 bags ani antunnaru."
+ },
+ {
+  "note_id": "N0053",
+  "text": "బస్తాలు తక్కువ వచ్చాయి అని రైతు చెప్పారు."
+ },
+ {
+  "note_id": "N0054",
+  "text": "All good. Farmer helped unload the bags."
+ },
+ {
+  "note_id": "N0055",
+  "text": "Delivered and spread in field, farmer happy."
+ },
+ {
+  "note_id": "N0056",
+  "text": "Form meeda sign cheyyanu annaru, mundu panchayat lo adugutha annaru."
+ },
+ {
+  "note_id": "N0057",
+  "text": "Farmer not at home, will come back tomorrow."
+ },
+ {
+  "note_id": "N0058",
+  "text": "Tractor broke down on the way, delivered late."
+ },
+ {
+  "note_id": "N0059",
+  "text": "Biochar was wet and lumpy, farmer complained."
+ },
+ {
+  "note_id": "N0060",
+  "text": "రైతు ఇంట్లో లేరు, రేపు మళ్ళీ వస్తాను."
+ },
+ {
+  "note_id": "N0061",
+  "text": "Bags lo stones unnayi ani raithu complaint chesaru."
+ },
+ {
+  "note_id": "N0062",
+  "text": "Done. Farmer asked when next lot comes."
+ },
+ {
+  "note_id": "N0063",
+  "text": "किसान का कहना है कि बोरियां कम आईं।"
+ },
+ {
+  "note_id": "N0064",
+  "text": "రైతు సంతోషంగా ఉన్నారు, బయోచార్ పొలంలో వేశారు."
+ },
+ {
+  "note_id": "N0065",
+  "text": "Lot of dust, farmer worried about spreading it."
+ },
+ {
+  "note_id": "N0066",
+  "text": "Lot of dust, farmer worried about spreading it."
+ },
+ {
+  "note_id": "N0067",
+  "text": "Delivered and spread in field, farmer happy."
+ },
+ {
+  "note_id": "N0068",
+  "text": "Done. Farmer asked when next lot comes."
+ },
+ {
+  "note_id": "N0069",
+  "text": "బస్తాలు తక్కువ వచ్చాయి అని రైతు చెప్పారు."
+ },
+ {
+  "note_id": "N0070",
+  "text": "Delivered and spread in field, farmer happy."
+ },
+ {
+  "note_id": "N0071",
+  "text": "అంతా బాగుంది, డెలివరీ పూర్తయింది."
+ },
+ {
+  "note_id": "N0072",
+  "text": "Delivered and spread in field, farmer happy."
+ },
+ {
+  "note_id": "N0073",
+  "text": "Lot of dust, farmer worried about spreading it."
+ },
+ {
+  "note_id": "N0074",
+  "text": "బయోచార్ తడిగా ఉంది, రైతు ఫిర్యాదు చేశారు."
+ },
+ {
+  "note_id": "N0075",
+  "text": "Delivery complete, raithu bagane unnaru."
+ },
+ {
+  "note_id": "N0076",
+  "text": "सब ठीक है, किसान ने बायोचार खेत में डाल दिया।"
+ },
+ {
+  "note_id": "N0077",
+  "text": "బయోచార్ తడిగా ఉంది, రైతు ఫిర్యాదు చేశారు."
+ },
+ {
+  "note_id": "N0078",
+  "text": "బయోచార్ తడిగా ఉంది, రైతు ఫిర్యాదు చేశారు."
+ },
+ {
+  "note_id": "N0079",
+  "text": "किसान घर पर नहीं थे, कल फिर आऊंगा।"
+ },
+ {
+  "note_id": "N0080",
+  "text": "Done. Farmer asked when next lot comes."
+ },
+ {
+  "note_id": "N0081",
+  "text": "किसान का कहना है कि बोरियां कम आईं।"
+ },
+ {
+  "note_id": "N0082",
+  "text": "Form meeda sign cheyyanu annaru, mundu panchayat lo adugutha annaru."
+ },
+ {
+  "note_id": "N0083",
+  "text": "Farmer refused to sign the form, wants son to read it first."
+ },
+ {
+  "note_id": "N0084",
+  "text": "Form meeda sign cheyyanu annaru, mundu panchayat lo adugutha annaru."
+ },
+ {
+  "note_id": "N0085",
+  "text": "Delivered and spread in field, farmer happy."
+ },
+ {
+  "note_id": "N0086",
+  "text": "Done. Farmer asked when next lot comes."
+ },
+ {
+  "note_id": "N0087",
+  "text": "Weight on slip does not match, farmer counted fewer bags."
+ },
+ {
+  "note_id": "N0088",
+  "text": "Done. Farmer asked when next lot comes."
+ },
+ {
+  "note_id": "N0089",
+  "text": "All good. Farmer helped unload the bags."
+ },
+ {
+  "note_id": "N0090",
+  "text": "All good. Farmer helped unload the bags."
+ },
+ {
+  "note_id": "N0091",
+  "text": "Form meeda sign cheyyanu annaru, mundu panchayat lo adugutha annaru."
+ },
+ {
+  "note_id": "N0092",
+  "text": "All good. Farmer helped unload the bags."
+ },
+ {
+  "note_id": "N0093",
+  "text": "All good. Farmer helped unload the bags."
+ },
+ {
+  "note_id": "N0094",
+  "text": "రైతు సంతోషంగా ఉన్నారు, బయోచార్ పొలంలో వేశారు."
+ },
+ {
+  "note_id": "N0095",
+  "text": "सब ठीक है, किसान ने बायोचार खेत में डाल दिया।"
+ },
+ {
+  "note_id": "N0096",
+  "text": "Tractor broke down on the way, delivered late."
+ },
+ {
+  "note_id": "N0097",
+  "text": "Lot of dust, farmer worried about spreading it."
+ },
+ {
+  "note_id": "N0098",
+  "text": "Done. Farmer asked when next lot comes."
+ },
+ {
+  "note_id": "N0099",
+  "text": "రైతు సంతోషంగా ఉన్నారు, బయోచార్ పొలంలో వేశారు."
+ },
+ {
+  "note_id": "N0100",
+  "text": "Delivered and spread in field, farmer happy."
+ },
+ {
+  "note_id": "N0101",
+  "text": "All good. Farmer helped unload the bags."
+ },
+ {
+  "note_id": "N0102",
+  "text": "Vehicle late vachindi, driver leave lo unnadu."
+ },
+ {
+  "note_id": "N0103",
+  "text": "Farmer oorlo ledu, wife cheppindi next week randi."
+ },
+ {
+  "note_id": "N0104",
+  "text": "ट्रैक्टर खराब हो गया, डिलीवरी में देरी हुई।"
+ },
+ {
+  "note_id": "N0105",
+  "text": "Bags lo stones unnayi ani raithu complaint chesaru."
+ },
+ {
+  "note_id": "N0106",
+  "text": "Biochar was wet and lumpy, farmer complained."
+ },
+ {
+  "note_id": "N0107",
+  "text": "బస్తాలు తక్కువ వచ్చాయి అని రైతు చెప్పారు."
+ },
+ {
+  "note_id": "N0108",
+  "text": "Road flooded near tank, reached plot after 4 pm."
+ },
+ {
+  "note_id": "N0109",
+  "text": "బస్తాలు తక్కువ వచ్చాయి అని రైతు చెప్పారు."
+ },
+ {
+  "note_id": "N0110",
+  "text": "అంతా బాగుంది, డెలివరీ పూర్తయింది."
+ },
+ {
+  "note_id": "N0111",
+  "text": "Consent form not signed, farmer asked what the carbon money is."
+ },
+ {
+  "note_id": "N0112",
+  "text": "Biochar was wet and lumpy, farmer complained."
+ },
+ {
+  "note_id": "N0113",
+  "text": "किसान का कहना है कि बोरियां कम आईं।"
+ },
+ {
+  "note_id": "N0114",
+  "text": "రైతు ఇంట్లో లేరు, రేపు మళ్ళీ వస్తాను."
+ },
+ {
+  "note_id": "N0115",
+  "text": "Done. Farmer asked when next lot comes."
+ },
+ {
+  "note_id": "N0116",
+  "text": "Delivered and spread in field, farmer happy."
+ },
+ {
+  "note_id": "N0117",
+  "text": "Delivery complete, raithu bagane unnaru."
+ },
+ {
+  "note_id": "N0118",
+  "text": "All good. Farmer helped unload the bags."
+ },
+ {
+  "note_id": "N0119",
+  "text": "Delivery complete, raithu bagane unnaru."
+ },
+ {
+  "note_id": "N0120",
+  "text": "బయోచార్ తడిగా ఉంది, రైతు ఫిర్యాదు చేశారు."
+ },
+ {
+  "note_id": "N0121",
+  "text": "Consent form not signed, farmer asked what the carbon money is."
+ },
+ {
+  "note_id": "N0122",
+  "text": "అంతా బాగుంది, డెలివరీ పూర్తయింది."
+ },
+ {
+  "note_id": "N0123",
+  "text": "బస్తాలు తక్కువ వచ్చాయి అని రైతు చెప్పారు."
+ },
+ {
+  "note_id": "N0124",
+  "text": "రైతు ఇంట్లో లేరు, రేపు మళ్ళీ వస్తాను."
+ },
+ {
+  "note_id": "N0125",
+  "text": "Delivery complete, raithu bagane unnaru."
+ },
+ {
+  "note_id": "N0126",
+  "text": "Delivery complete, raithu bagane unnaru."
+ },
+ {
+  "note_id": "N0127",
+  "text": "Road flooded near tank, reached plot after 4 pm."
+ },
+ {
+  "note_id": "N0128",
+  "text": "All good. Farmer helped unload the bags."
+ },
+ {
+  "note_id": "N0129",
+  "text": "Nobody at the plot, called twice, no answer."
+ },
+ {
+  "note_id": "N0130",
+  "text": "Weight on slip does not match, farmer counted fewer bags."
+ },
+ {
+  "note_id": "N0131",
+  "text": "Delivered and spread in field, farmer happy."
+ },
+ {
+  "note_id": "N0132",
+  "text": "రైతు సంతోషంగా ఉన్నారు, బయోచార్ పొలంలో వేశారు."
+ },
+ {
+  "note_id": "N0133",
+  "text": "Farmer says he got 2 bags less than the slip."
+ },
+ {
+  "note_id": "N0134",
+  "text": "Delivered and spread in field, farmer happy."
+ },
+ {
+  "note_id": "N0135",
+  "text": "All good. Farmer helped unload the bags."
+ },
+ {
+  "note_id": "N0136",
+  "text": "రైతు సంతోషంగా ఉన్నారు, బయోచార్ పొలంలో వేశారు."
+ },
+ {
+  "note_id": "N0137",
+  "text": "Farmer not at home, will come back tomorrow."
+ },
+ {
+  "note_id": "N0138",
+  "text": "Tractor broke down on the way, delivered late."
+ },
+ {
+  "note_id": "N0139",
+  "text": "ट्रैक्टर खराब हो गया, डिलीवरी में देरी हुई।"
+ },
+ {
+  "note_id": "N0140",
+  "text": "బయోచార్ తడిగా ఉంది, రైతు ఫిర్యాదు చేశారు."
+ },
+ {
+  "note_id": "N0141",
+  "text": "Farmer refused to sign the form, wants son to read it first."
+ },
+ {
+  "note_id": "N0142",
+  "text": "రైతు ఫోన్ ఎత్తలేదు, పొలం దగ్గర ఎవరూ లేరు."
+ },
+ {
+  "note_id": "N0143",
+  "text": "రైతు సంతోషంగా ఉన్నారు, బయోచార్ పొలంలో వేశారు."
+ },
+ {
+  "note_id": "N0144",
+  "text": "బస్తాలు తక్కువ వచ్చాయి అని రైతు చెప్పారు."
+ },
+ {
+  "note_id": "N0145",
+  "text": "ట్రాక్టర్ పాడైంది, డెలివరీ ఆలస్యం అయింది."
+ },
+ {
+  "note_id": "N0146",
+  "text": "सब ठीक है, किसान ने बायोचार खेत में डाल दिया।"
+ },
+ {
+  "note_id": "N0147",
+  "text": "Done. Farmer asked when next lot comes."
+ },
+ {
+  "note_id": "N0148",
+  "text": "Weight on slip does not match, farmer counted fewer bags."
+ },
+ {
+  "note_id": "N0149",
+  "text": "All good. Farmer helped unload the bags."
+ },
+ {
+  "note_id": "N0150",
+  "text": "Form meeda sign cheyyanu annaru, mundu panchayat lo adugutha annaru."
+ }
+]

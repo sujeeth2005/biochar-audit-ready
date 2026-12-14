@@ -1,0 +1,105 @@
+table,record_id,error_type,detail
+batches,B0015,yield_out_of_range,yield 13%
+batches,B0055,yield_out_of_range,yield 11%
+batches,B0078,yield_out_of_range,yield 11%
+batches,B0024,yield_out_of_range,yield 54%
+batches,B0043,yield_out_of_range,yield 11%
+batches,B0138,kiln_temp_out_of_range,339 C
+batches,B0118,kiln_temp_out_of_range,372 C
+batches,B0125,kiln_temp_out_of_range,0 C
+batches,B0040,kiln_temp_out_of_range,877 C
+farmers,F0621,duplicate_farmer,same phone as F0019
+farmers,F0622,duplicate_farmer,same phone as F0590
+farmers,F0623,duplicate_farmer,same phone as F0005
+farmers,F0624,duplicate_farmer,same phone as F0473
+farmers,F0625,duplicate_farmer,same phone as F0292
+farmers,F0626,duplicate_farmer,same phone as F0135
+farmers,F0627,duplicate_farmer,same phone as F0413
+farmers,F0628,duplicate_farmer,same phone as F0038
+farmers,F0629,duplicate_farmer,same phone as F0547
+farmers,F0630,duplicate_farmer,same phone as F0541
+deliveries,D00435,gps_outside_area,zero
+deliveries,D00540,gps_outside_area,zero
+deliveries,D00492,gps_outside_area,zero
+deliveries,D00287,gps_outside_area,swap
+deliveries,D00450,gps_outside_area,far
+deliveries,D00437,gps_outside_area,zero
+deliveries,D00547,gps_outside_area,far
+deliveries,D00496,gps_outside_area,swap
+deliveries,D00442,gps_outside_area,zero
+deliveries,D00081,gps_outside_area,swap
+deliveries,D00507,gps_outside_area,zero
+deliveries,D00242,gps_outside_area,far
+deliveries,D00326,gps_outside_area,zero
+deliveries,D00150,gps_outside_area,far
+deliveries,D00096,gps_outside_area,zero
+deliveries,D00206,gps_outside_area,swap
+deliveries,D00075,missing_photo,
+deliveries,D00253,missing_photo,
+deliveries,D00003,missing_photo,
+deliveries,D00495,missing_photo,
+deliveries,D00306,missing_photo,
+deliveries,D00138,missing_photo,
+deliveries,D00610,missing_photo,
+deliveries,D00451,missing_photo,
+deliveries,D00126,missing_photo,
+deliveries,D00288,missing_photo,
+deliveries,D00186,missing_photo,
+deliveries,D00464,missing_photo,
+deliveries,D00542,missing_photo,
+deliveries,D00340,missing_photo,
+deliveries,D00067,missing_photo,
+deliveries,D00315,missing_photo,
+deliveries,D00233,missing_photo,
+deliveries,D00295,missing_photo,
+deliveries,D00189,missing_photo,
+deliveries,D00498,missing_photo,
+deliveries,D00142,missing_photo,
+deliveries,D00356,missing_photo,
+deliveries,D00374,missing_photo,
+deliveries,D00366,missing_photo,
+deliveries,D00255,missing_photo,
+deliveries,D00071,missing_photo,
+deliveries,D00307,missing_consent,
+deliveries,D00397,missing_consent,
+deliveries,D00275,missing_consent,
+deliveries,D00139,missing_consent,
+deliveries,D00475,missing_consent,
+deliveries,D00509,missing_consent,
+deliveries,D00328,missing_consent,
+deliveries,D00592,missing_consent,
+deliveries,D00128,missing_consent,
+deliveries,D00026,missing_consent,
+deliveries,D00044,missing_consent,
+deliveries,D00151,missing_consent,
+deliveries,D00612,missing_consent,
+deliveries,D00430,missing_consent,
+deliveries,D00203,missing_consent,
+deliveries,D00040,application_rate_outlier,722 kg/acre
+deliveries,D00035,application_rate_outlier,1067 kg/acre
+deliveries,D00024,application_rate_outlier,1000 kg/acre
+deliveries,D00252,application_rate_outlier,1000 kg/acre
+deliveries,D00536,application_rate_outlier,700 kg/acre
+deliveries,D00562,application_rate_outlier,1158 kg/acre
+deliveries,D00116,application_rate_outlier,909 kg/acre
+deliveries,D00349,application_rate_outlier,909 kg/acre
+deliveries,D00392,application_rate_outlier,765 kg/acre
+deliveries,D00196,application_rate_outlier,1000 kg/acre
+deliveries,D00541,delivery_before_production,
+deliveries,D00473,delivery_before_production,
+deliveries,D00013,delivery_before_production,
+deliveries,D00145,delivery_before_production,
+deliveries,D00626,delivery_before_production,
+deliveries,D00244,delivery_before_production,
+deliveries,D00159,impossible_travel,after D00158
+deliveries,D00572,impossible_travel,after D00571
+deliveries,D00229,impossible_travel,after D00228
+deliveries,D00334,impossible_travel,after D00333
+deliveries,D00358,impossible_travel,after D00357
+deliveries,D00478,impossible_travel,after D00477
+deliveries,D00564,impossible_travel,after D00563
+deliveries,D00059,impossible_travel,after D00058
+batches,B0070,batch_overdrawn,deliveries exceed output
+batches,B0076,batch_overdrawn,deliveries exceed output
+batches,B0029,batch_overdrawn,deliveries exceed output
+batches,B0073,batch_overdrawn,deliveries exceed output

@@ -1,0 +1,151 @@
+note_id,delivery_id,officer_id,language,text
+N0001,D00607,FO-01,en,"Delivered but farmer said bags felt light, will weigh tomorrow."
+N0002,D00217,FO-04,en,"Reached late because of rain, farmer was fine with it."
+N0003,D00606,FO-01,en,"Son received it, father will sign the form when he is back."
+N0004,D00329,FO-06,mix,"Biochar ok, kani konchem tadiga undi."
+N0005,D00462,FO-03,en,Farmer happy but asked for more next time.
+N0006,D00561,FO-06,te,"లారీ ఆలస్యంగా వచ్చింది, కానీ రైతు సంతోషంగా ఉన్నారు."
+N0007,D00509,FO-07,hi,"किसान खेत पर नहीं मिले, पड़ोसी को दे दिया।"
+N0008,D00367,FO-06,en,"Weighed again at plot, 40 kg short."
+N0009,D00190,FO-08,en,"Delivered but farmer said bags felt light, will weigh tomorrow."
+N0010,D00062,FO-02,en,"Reached late because of rain, farmer was fine with it."
+N0011,D00489,FO-06,en,"Son received it, father will sign the form when he is back."
+N0012,D00001,FO-02,mix,"Biochar ok, kani konchem tadiga undi."
+N0013,D00141,FO-05,en,Farmer happy but asked for more next time.
+N0014,D00019,FO-08,te,"లారీ ఆలస్యంగా వచ్చింది, కానీ రైతు సంతోషంగా ఉన్నారు."
+N0015,D00260,FO-01,hi,"किसान खेत पर नहीं मिले, पड़ोसी को दे दिया।"
+N0016,D00173,FO-03,en,"Weighed again at plot, 40 kg short."
+N0017,D00446,FO-03,mix,"Vehicle late vachindi, driver leave lo unnadu."
+N0018,D00163,FO-06,en,"Farmer not at home, will come back tomorrow."
+N0019,D00016,FO-03,en,Done. Farmer asked when next lot comes.
+N0020,D00073,FO-05,te,"అంతా బాగుంది, డెలివరీ పూర్తయింది."
+N0021,D00642,FO-07,te,"రైతు సంతోషంగా ఉన్నారు, బయోచార్ పొలంలో వేశారు."
+N0022,D00099,FO-03,hi,"ट्रैक्टर खराब हो गया, डिलीवरी में देरी हुई।"
+N0023,D00140,FO-07,en,"Delivered and spread in field, farmer happy."
+N0024,D00092,FO-02,mix,Bags lo stones unnayi ani raithu complaint chesaru.
+N0025,D00154,FO-01,te,"అంతా బాగుంది, డెలివరీ పూర్తయింది."
+N0026,D00315,FO-02,mix,"Slip lo 8 bags, kani raithu 6 bags ani antunnaru."
+N0027,D00076,FO-08,te,"బయోచార్ తడిగా ఉంది, రైతు ఫిర్యాదు చేశారు."
+N0028,D00207,FO-02,te,బస్తాలు తక్కువ వచ్చాయి అని రైతు చెప్పారు.
+N0029,D00586,FO-04,hi,किसान ने फॉर्म पर साइन करने से मना कर दिया।
+N0030,D00250,FO-04,en,"Weight on slip does not match, farmer counted fewer bags."
+N0031,D00441,FO-01,en,Done. Farmer asked when next lot comes.
+N0032,D00414,FO-01,te,"ట్రాక్టర్ పాడైంది, డెలివరీ ఆలస్యం అయింది."
+N0033,D00474,FO-07,te,"ట్రాక్టర్ పాడైంది, డెలివరీ ఆలస్యం అయింది."
+N0034,D00545,FO-05,en,"Tractor broke down on the way, delivered late."
+N0035,D00581,FO-08,te,"బయోచార్ తడిగా ఉంది, రైతు ఫిర్యాదు చేశారు."
+N0036,D00465,FO-05,hi,किसान का कहना है कि बोरियां कम आईं।
+N0037,D00416,FO-08,mix,"Slip lo 8 bags, kani raithu 6 bags ani antunnaru."
+N0038,D00038,FO-04,mix,"Slip lo 8 bags, kani raithu 6 bags ani antunnaru."
+N0039,D00580,FO-08,hi,"सब ठीक है, किसान ने बायोचार खेत में डाल दिया।"
+N0040,D00536,FO-07,te,రైతు సంతకం పెట్టడానికి ఒప్పుకోలేదు.
+N0041,D00486,FO-01,te,"రైతు సంతోషంగా ఉన్నారు, బయోచార్ పొలంలో వేశారు."
+N0042,D00221,FO-02,te,"అంతా బాగుంది, డెలివరీ పూర్తయింది."
+N0043,D00622,FO-08,hi,"बायोचार गीला था, किसान ने शिकायत की।"
+N0044,D00169,FO-05,te,"అంతా బాగుంది, డెలివరీ పూర్తయింది."
+N0045,D00437,FO-07,mix,"Vehicle late vachindi, driver leave lo unnadu."
+N0046,D00503,FO-08,en,All good. Farmer helped unload the bags.
+N0047,D00496,FO-07,en,Done. Farmer asked when next lot comes.
+N0048,D00237,FO-05,en,"Nobody at the plot, called twice, no answer."
+N0049,D00082,FO-06,hi,किसान का कहना है कि बोरियां कम आईं।
+N0050,D00640,FO-06,en,"Road flooded near tank, reached plot after 4 pm."
+N0051,D00136,FO-01,mix,"Form meeda sign cheyyanu annaru, mundu panchayat lo adugutha annaru."
+N0052,D00449,FO-08,mix,"Slip lo 8 bags, kani raithu 6 bags ani antunnaru."
+N0053,D00399,FO-08,te,బస్తాలు తక్కువ వచ్చాయి అని రైతు చెప్పారు.
+N0054,D00029,FO-01,en,All good. Farmer helped unload the bags.
+N0055,D00472,FO-05,en,"Delivered and spread in field, farmer happy."
+N0056,D00348,FO-01,mix,"Form meeda sign cheyyanu annaru, mundu panchayat lo adugutha annaru."
+N0057,D00591,FO-06,en,"Farmer not at home, will come back tomorrow."
+N0058,D00544,FO-05,en,"Tractor broke down on the way, delivered late."
+N0059,D00548,FO-04,en,"Biochar was wet and lumpy, farmer complained."
+N0060,D00487,FO-04,te,"రైతు ఇంట్లో లేరు, రేపు మళ్ళీ వస్తాను."
+N0061,D00558,FO-02,mix,Bags lo stones unnayi ani raithu complaint chesaru.
+N0062,D00431,FO-02,en,Done. Farmer asked when next lot comes.
+N0063,D00361,FO-02,hi,किसान का कहना है कि बोरियां कम आईं।
+N0064,D00243,FO-05,te,"రైతు సంతోషంగా ఉన్నారు, బయోచార్ పొలంలో వేశారు."
+N0065,D00213,FO-05,en,"Lot of dust, farmer worried about spreading it."
+N0066,D00317,FO-04,en,"Lot of dust, farmer worried about spreading it."
+N0067,D00208,FO-02,en,"Delivered and spread in field, farmer happy."
+N0068,D00119,FO-02,en,Done. Farmer asked when next lot comes.
+N0069,D00094,FO-04,te,బస్తాలు తక్కువ వచ్చాయి అని రైతు చెప్పారు.
+N0070,D00392,FO-05,en,"Delivered and spread in field, farmer happy."
+N0071,D00337,FO-05,te,"అంతా బాగుంది, డెలివరీ పూర్తయింది."
+N0072,D00583,FO-01,en,"Delivered and spread in field, farmer happy."
+N0073,D00193,FO-02,en,"Lot of dust, farmer worried about spreading it."
+N0074,D00032,FO-02,te,"బయోచార్ తడిగా ఉంది, రైతు ఫిర్యాదు చేశారు."
+N0075,D00525,FO-08,mix,"Delivery complete, raithu bagane unnaru."
+N0076,D00343,FO-01,hi,"सब ठीक है, किसान ने बायोचार खेत में डाल दिया।"
+N0077,D00187,FO-06,te,"బయోచార్ తడిగా ఉంది, రైతు ఫిర్యాదు చేశారు."
+N0078,D00239,FO-06,te,"బయోచార్ తడిగా ఉంది, రైతు ఫిర్యాదు చేశారు."
+N0079,D00128,FO-08,hi,"किसान घर पर नहीं थे, कल फिर आऊंगा।"
+N0080,D00149,FO-06,en,Done. Farmer asked when next lot comes.
+N0081,D00047,FO-01,hi,किसान का कहना है कि बोरियां कम आईं।
+N0082,D00631,FO-04,mix,"Form meeda sign cheyyanu annaru, mundu panchayat lo adugutha annaru."
+N0083,D00124,FO-03,en,"Farmer refused to sign the form, wants son to read it first."
+N0084,D00071,FO-06,mix,"Form meeda sign cheyyanu annaru, mundu panchayat lo adugutha annaru."
+N0085,D00620,FO-01,en,"Delivered and spread in field, farmer happy."
+N0086,D00025,FO-04,en,Done. Farmer asked when next lot comes.
+N0087,D00358,FO-07,en,"Weight on slip does not match, farmer counted fewer bags."
+N0088,D00498,FO-08,en,Done. Farmer asked when next lot comes.
+N0089,D00388,FO-05,en,All good. Farmer helped unload the bags.
+N0090,D00279,FO-03,en,All good. Farmer helped unload the bags.
+N0091,D00290,FO-03,mix,"Form meeda sign cheyyanu annaru, mundu panchayat lo adugutha annaru."
+N0092,D00468,FO-06,en,All good. Farmer helped unload the bags.
+N0093,D00291,FO-01,en,All good. Farmer helped unload the bags.
+N0094,D00492,FO-07,te,"రైతు సంతోషంగా ఉన్నారు, బయోచార్ పొలంలో వేశారు."
+N0095,D00008,FO-05,hi,"सब ठीक है, किसान ने बायोचार खेत में डाल दिया।"
+N0096,D00052,FO-04,en,"Tractor broke down on the way, delivered late."
+N0097,D00002,FO-07,en,"Lot of dust, farmer worried about spreading it."
+N0098,D00144,FO-01,en,Done. Farmer asked when next lot comes.
+N0099,D00587,FO-04,te,"రైతు సంతోషంగా ఉన్నారు, బయోచార్ పొలంలో వేశారు."
+N0100,D00476,FO-02,en,"Delivered and spread in field, farmer happy."
+N0101,D00406,FO-08,en,All good. Farmer helped unload the bags.
+N0102,D00314,FO-08,mix,"Vehicle late vachindi, driver leave lo unnadu."
+N0103,D00577,FO-04,mix,"Farmer oorlo ledu, wife cheppindi next week randi."
+N0104,D00632,FO-07,hi,"ट्रैक्टर खराब हो गया, डिलीवरी में देरी हुई।"
+N0105,D00628,FO-06,mix,Bags lo stones unnayi ani raithu complaint chesaru.
+N0106,D00411,FO-06,en,"Biochar was wet and lumpy, farmer complained."
+N0107,D00305,FO-03,te,బస్తాలు తక్కువ వచ్చాయి అని రైతు చెప్పారు.
+N0108,D00459,FO-04,en,"Road flooded near tank, reached plot after 4 pm."
+N0109,D00461,FO-03,te,బస్తాలు తక్కువ వచ్చాయి అని రైతు చెప్పారు.
+N0110,D00546,FO-07,te,"అంతా బాగుంది, డెలివరీ పూర్తయింది."
+N0111,D00625,FO-02,en,"Consent form not signed, farmer asked what the carbon money is."
+N0112,D00430,FO-05,en,"Biochar was wet and lumpy, farmer complained."
+N0113,D00621,FO-08,hi,किसान का कहना है कि बोरियां कम आईं।
+N0114,D00395,FO-04,te,"రైతు ఇంట్లో లేరు, రేపు మళ్ళీ వస్తాను."
+N0115,D00356,FO-08,en,Done. Farmer asked when next lot comes.
+N0116,D00604,FO-05,en,"Delivered and spread in field, farmer happy."
+N0117,D00035,FO-07,mix,"Delivery complete, raithu bagane unnaru."
+N0118,D00264,FO-02,en,All good. Farmer helped unload the bags.
+N0119,D00339,FO-04,mix,"Delivery complete, raithu bagane unnaru."
+N0120,D00034,FO-07,te,"బయోచార్ తడిగా ఉంది, రైతు ఫిర్యాదు చేశారు."
+N0121,D00024,FO-07,en,"Consent form not signed, farmer asked what the carbon money is."
+N0122,D00417,FO-05,te,"అంతా బాగుంది, డెలివరీ పూర్తయింది."
+N0123,D00251,FO-04,te,బస్తాలు తక్కువ వచ్చాయి అని రైతు చెప్పారు.
+N0124,D00362,FO-02,te,"రైతు ఇంట్లో లేరు, రేపు మళ్ళీ వస్తాను."
+N0125,D00323,FO-04,mix,"Delivery complete, raithu bagane unnaru."
+N0126,D00226,FO-01,mix,"Delivery complete, raithu bagane unnaru."
+N0127,D00482,FO-04,en,"Road flooded near tank, reached plot after 4 pm."
+N0128,D00204,FO-04,en,All good. Farmer helped unload the bags.
+N0129,D00039,FO-01,en,"Nobody at the plot, called twice, no answer."
+N0130,D00396,FO-07,en,"Weight on slip does not match, farmer counted fewer bags."
+N0131,D00559,FO-02,en,"Delivered and spread in field, farmer happy."
+N0132,D00533,FO-04,te,"రైతు సంతోషంగా ఉన్నారు, బయోచార్ పొలంలో వేశారు."
+N0133,D00191,FO-01,en,Farmer says he got 2 bags less than the slip.
+N0134,D00549,FO-04,en,"Delivered and spread in field, farmer happy."
+N0135,D00452,FO-02,en,All good. Farmer helped unload the bags.
+N0136,D00081,FO-06,te,"రైతు సంతోషంగా ఉన్నారు, బయోచార్ పొలంలో వేశారు."
+N0137,D00113,FO-03,en,"Farmer not at home, will come back tomorrow."
+N0138,D00514,FO-03,en,"Tractor broke down on the way, delivered late."
+N0139,D00326,FO-05,hi,"ट्रैक्टर खराब हो गया, डिलीवरी में देरी हुई।"
+N0140,D00588,FO-06,te,"బయోచార్ తడిగా ఉంది, రైతు ఫిర్యాదు చేశారు."
+N0141,D00333,FO-07,en,"Farmer refused to sign the form, wants son to read it first."
+N0142,D00184,FO-02,te,"రైతు ఫోన్ ఎత్తలేదు, పొలం దగ్గర ఎవరూ లేరు."
+N0143,D00565,FO-02,te,"రైతు సంతోషంగా ఉన్నారు, బయోచార్ పొలంలో వేశారు."
+N0144,D00292,FO-01,te,బస్తాలు తక్కువ వచ్చాయి అని రైతు చెప్పారు.
+N0145,D00357,FO-07,te,"ట్రాక్టర్ పాడైంది, డెలివరీ ఆలస్యం అయింది."
+N0146,D00195,FO-03,hi,"सब ठीक है, किसान ने बायोचार खेत में डाल दिया।"
+N0147,D00115,FO-08,en,Done. Farmer asked when next lot comes.
+N0148,D00165,FO-01,en,"Weight on slip does not match, farmer counted fewer bags."
+N0149,D00106,FO-08,en,All good. Farmer helped unload the bags.
+N0150,D00026,FO-08,mix,"Form meeda sign cheyyanu annaru, mundu panchayat lo adugutha annaru."
